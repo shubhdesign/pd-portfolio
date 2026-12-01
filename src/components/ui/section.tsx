@@ -12,6 +12,7 @@ export function Section({
   kicker,
   children,
   className = "",
+  kickerClassName = "t-h1 max-w-[18ch]",
 }: {
   id: string;
   number: string;
@@ -19,6 +20,8 @@ export function Section({
   kicker?: React.ReactNode;
   children: React.ReactNode;
   className?: string;
+  /** Extra classes for the kicker heading. Size with `cqw` (the column is a size container). */
+  kickerClassName?: string;
 }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className={`scroll-mt-20 border-t border-line py-[var(--section-y)] ${className}`}>
@@ -29,11 +32,11 @@ export function Section({
             <span className="ml-2 md:mt-3 md:ml-0 md:block">{title}</span>
           </p>
         </div>
-        <div className="min-w-0">
+        <div className="@container min-w-0">
           {kicker && (
             <Reveal className="mb-16 md:mb-24">
               <RevealItem>
-                <h2 id={`${id}-title`} className="t-h1 max-w-[18ch]">
+                <h2 id={`${id}-title`} className={kickerClassName}>
                   {kicker}
                 </h2>
               </RevealItem>

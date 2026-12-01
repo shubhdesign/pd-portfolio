@@ -42,7 +42,7 @@ export function Nav() {
         >
           <nav aria-label="Primary" className="shell flex items-center justify-between gap-6">
             <Link href="/" className="group flex items-baseline gap-2" aria-label={`${person.name}, home`}>
-              <span className="font-display text-[1.6rem] leading-none tracking-tight">
+              <span className="font-logo text-[1.6rem] leading-none tracking-tight">
                 {person.shortName}
                 <span className="text-accent">.</span>
               </span>

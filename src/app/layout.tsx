@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif, Outfit } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/providers";
 import { Nav } from "@/components/layout/nav";
@@ -10,7 +10,9 @@ import { expertise } from "@/content/sections";
 import { hero } from "@/content/hero";
 
 // next/font downloads these at build time and serves them from our own origin.
-const display = Instrument_Serif({
+// Outfit: every heading. Instrument Serif: only the "Shubham." wordmark in the nav and footer.
+const display = Outfit({ variable: "--font-outfit", subsets: ["latin"], display: "swap" });
+const logo = Instrument_Serif({
   variable: "--font-instrument-serif",
   subsets: ["latin"],
   weight: "400",
@@ -61,7 +63,7 @@ export const viewport: Viewport = { themeColor: "#0A0A0B", colorScheme: "dark" }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={`${display.variable} ${logo.variable} ${sans.variable} ${mono.variable}`}>
       <body className="grain min-h-dvh">
         <script
           type="application/ld+json"

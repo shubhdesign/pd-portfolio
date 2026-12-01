@@ -1,10 +1,11 @@
 import { Section } from "@/components/ui/section";
 import { Reveal, RevealItem } from "@/components/motion/reveal";
+import { CountUp } from "@/components/motion/count-up";
 import { expertise } from "@/content/sections";
 
 export function Expertise() {
   return (
-    <Section id="expertise" number="06" title="Expertise" kicker={<>Six things I&rsquo;m <em>reliably good</em> at.</>}>
+    <Section id="expertise" number="06" title="Expertise" kickerClassName="t-h1 whitespace-nowrap !text-[min(5rem,calc(100cqw/14.4))]" kicker={<><CountUp value="6" from={1} duration={1.1} steady className="text-accent" /> things I&rsquo;m <em>reliably good</em> at.</>}>
       <Reveal as="ol" className="grid border-l border-t border-line sm:grid-cols-2 lg:grid-cols-3">
         {expertise.map((area, i) => (
           <RevealItem
@@ -13,7 +14,7 @@ export function Expertise() {
             className="expertise-cell group relative border-b border-r border-line p-6 md:p-8"
           >
             <div className="mb-10 flex items-start justify-between">
-              <span className={`font-display text-5xl italic leading-none transition-colors duration-500 ${area.highlight ? "text-accent" : "text-muted group-hover:text-text"}`}>
+              <span className={`font-display text-5xl leading-none transition-colors duration-500 ${area.highlight ? "text-accent" : "text-muted group-hover:text-text"}`}>
                 {String(i + 1).padStart(2, "0")}
               </span>
               {area.highlight && (

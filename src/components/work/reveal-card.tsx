@@ -41,8 +41,11 @@ export function RevealCard({ project, featured, onClickCapture }: { project: Pro
         )}
       </div>
 
-      <div className="absolute inset-x-0 bottom-0 p-5 md:p-6">
-        <h3 className="t-h2">{project.title}</h3>
+      {/* Size container: 100cqw is the text area inside the padding. */}
+      <div className="@container absolute inset-x-0 bottom-0 p-5 md:p-6">
+        {/* One size for every card, set by the longest title ("Embedded Insurance" is 8.89em wide in Outfit 500)
+            so it fills the card with 5px to spare. Re-measure if a longer title is added. */}
+        <h3 className="whitespace-nowrap font-display text-[calc((100cqw-5px)/8.89)] font-medium leading-tight tracking-[-0.025em]">{project.title}</h3>
         <p className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-text/70">{project.summary}</p>
 
         {/* The panel: collapses to zero height, rises on hover/focus */}

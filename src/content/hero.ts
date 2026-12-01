@@ -19,18 +19,30 @@ export const hero = {
   // TODO: tighten copy
   intro:
     "Product design manager, 8+ years across fintech, edtech and commerce. AI runs through my whole loop, from research synthesis to working prototypes, but the screens are still designed, not generated.",
-  proof: ["Figma", "Design leadership", "Interaction design", "Prototyping", "Claude"],
+  proof: [
+    "Problem framing",
+    "Interaction design",
+    "Experiment design & A/B testing",
+    "Usability testing",
+    "Motion & micro-interactions",
+    "Claude-driven workflows",
+    "Design QA & developer handoff",
+  ],
   portrait: {
     src: "/shubham-soni.png",
+    // Colour original shown on hover. Must be the same shot and crop as `src`. TODO: add the file
+    colorSrc: undefined as string | undefined,
     alt: "Shubham Soni, smiling, with a beard and a dark button-up shirt, photographed in black and white against a black background",
   },
   // "AI at work" card on the portrait. Steps alternate tools; edit freely. TODO: tune copy
   workflow: [
-    { tool: "figma", label: "Figma", action: "Sketching the flow" },
-    { tool: "claude", label: "Claude", action: "Synthesising 42 interviews" },
-    { tool: "figma", label: "Figma", action: "Refining 12 variants" },
-    { tool: "claude", label: "Claude", action: "Shipping the front-end" },
-  ] as { tool: "figma" | "claude"; label: string; action: string }[],
+    { tool: "claude", label: "Claude", action: "Turning research into user stories" },
+    { tool: "figma", label: "Figma", action: "Shaping the end-to-end journey" },
+    { tool: "claude", label: "Claude", action: "Exploring user scenarios and edge cases" },
+    { tool: "make", label: "Make", action: "AI-assisted prototyping with micro-interactions" },
+    { tool: "claude", label: "Claude", action: "Drafting specs for every screen state" },
+    { tool: "figma", label: "Figma", action: "Refining interaction states and motion" },
+  ] as { tool: "figma" | "claude" | "make"; label: string; action: string }[],
   ctaPrimary: { label: "See selected work", href: "/#work" },
   ctaSecondary: { label: "Let's talk", href: "/#contact" },
 };

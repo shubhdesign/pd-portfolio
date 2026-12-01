@@ -10,6 +10,9 @@ import { Reveal, RevealItem } from "@/components/motion/reveal";
 import { CountUp } from "@/components/motion/count-up";
 import { WipeImage } from "@/components/motion/wipe-image";
 import { Magnetic } from "@/components/motion/magnetic";
+import { RotatingPhone } from "@/components/work/rotating-phone";
+import { UpiAutopayDemo } from "@/components/work/upi-autopay-demo";
+import { CoverScroller } from "@/components/work/cover-scroller";
 
 // Every internal case page is pre-rendered at build time; unknown slugs 404.
 export const dynamicParams = false;
@@ -59,7 +62,7 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
             <span className="text-accent">№ {p.index}</span> · Case study · {p.tags.join(" / ")}
           </RevealItem>
           <RevealItem>
-            <h1 className="t-display mt-6">{p.title}</h1>
+            <h1 className="t-display mt-6 whitespace-nowrap">{p.title}</h1>
           </RevealItem>
           <RevealItem as="p" className="t-h3 mt-6 max-w-[40ch] font-normal text-muted">
             {p.summary}
@@ -76,7 +79,12 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
       </header>
 
       <div className="shell">
-        <WipeImage src={p.cover} alt={`${p.title}: key screens`} preload className="aspect-[16/10] md:aspect-[16/8]" sizes="100vw" />
+        <CoverScroller
+          images={[p.cover, ...(p.covers ?? [])]}
+          title={p.title}
+          boards={p.coverBoards}
+          lead={p.slug === "upi-autopay" ? <UpiAutopayDemo alt={p.coverPhone?.alt ?? p.title} /> : p.coverPhone && <RotatingPhone {...p.coverPhone} fill priority />}
+        />
         {study?.coverCaption && <p className="t-caption mt-4 max-w-[80ch]">{study.coverCaption}</p>}
       </div>
 
@@ -113,7 +121,7 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
         <TransitionLink href={`/work/${next.slug}`} className="next-case group shell flex flex-col gap-6 py-20 md:flex-row md:items-end md:justify-between md:py-28">
           <span>
             <span className="t-label mb-5 block">Next case · {next.index}</span>
-            <span className="t-display block transition-colors duration-500 group-hover:text-accent">{next.title}</span>
+            <span className="t-display block whitespace-nowrap !text-[min(5.5rem,7vw)] transition-colors duration-500 group-hover:text-accent">{next.title}</span>
           </span>
           <span className="relative hidden aspect-[4/3] w-64 overflow-hidden rounded-[4px] md:block">
             <Image src={next.thumb} alt={`${next.title} thumbnail`} fill sizes="256px" className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-110" />
@@ -290,10 +298,17 @@ function Block({ block }: { block: CaseBlock }) {
           {block.caption && <figcaption className="t-caption mt-4">{block.caption}</figcaption>}
         </figure>
       );
+    case "phone":
+      return (
+        <figure className="md:ml-[12rem]">
+          <RotatingPhone src={block.src} alt={block.alt} width={block.width} height={block.height} />
+          {block.caption && <figcaption className="t-caption mt-4">{block.caption}</figcaption>}
+        </figure>
+      );
     case "quote":
       return (
         <Reveal as="section" className="mx-auto w-full max-w-[64rem] text-center">
-          <RevealItem as="p" className="t-h1 italic [text-wrap:balance]">
+          <RevealItem as="p" className="t-h1 [text-wrap:balance]">
             &ldquo;{block.text}&rdquo;
           </RevealItem>
           {block.cite && <RevealItem as="p" className="t-label mt-8">— {block.cite}</RevealItem>}

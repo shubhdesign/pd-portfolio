@@ -6,7 +6,7 @@ export const whatIDo = {
   // TODO: review copy with Shubham
   paragraphs: [
     "Most of my work sits where the stakes are high and the patience is low: lending, payments, ordering, exam prep. Places where one confusing screen costs a user, and a support ticket costs the business.",
-    "I lead product design from problem to shipped experience: framing the question, shaping the flows, setting the bar for interaction and visual craft, and growing the designers who do the work with me.",
+    "I own my features from problem to shipped experience: framing the question, shaping the flows, and holding a high bar for interaction and visual craft, working closely with product managers and engineers along the way.",
     "AI sits in the loop, not on top. I use it to synthesise research faster, explore more variations than a sprint would allow, draft specs, and prototype ideas that feel real. The judgement, the taste, and the final pixels are still ours.",
   ],
 };
@@ -18,7 +18,7 @@ export const about = {
   paragraphs: [
     "I've been designing products since 2018, across agritech, edtech, commerce and fintech. Different industries, same job: make something complicated feel simple enough to trust.",
     "I started as a UI/UX designer at FarmGuide, spent close to three years designing exam-prep learning at Gradeup (later BYJU's Exam Prep), and designed digital ordering and payments for merchants at DotPe.",
-    "Since 2022 I've led product design at Balancehero India, the company behind True Balance, first as Product Design Manager and, since January 2025, as Senior Product Design Manager.",
+    "Since 2022 I've been at Balancehero India, the company behind True Balance, first as Product Design Manager and, since January 2025, as Senior Product Design Manager. I work as an individual contributor, designing and shipping my own features end to end.",
   ],
 };
 
@@ -34,8 +34,8 @@ export const experience: Role[] = [
     role: "Senior Product Design Manager",
     location: "Gurugram, India",
     bullets: [
-      "Leads product design for True Balance, a fintech app for lending and credit in India.",
-      "Sets the design direction and quality bar across product teams.",
+      "Designs lending and credit journeys for True Balance, a fintech app in India, as an individual contributor.",
+      "Owns each feature independently, from problem framing to launch.",
       "Brings AI into the design workflow, from research synthesis to prototyping.",
     ],
   },
@@ -45,8 +45,8 @@ export const experience: Role[] = [
     role: "Product Design Manager",
     location: "Gurugram, India",
     bullets: [
-      "Managed product design across True Balance's core borrowing journeys.",
-      "Grew and mentored the product design team.",
+      "Designed True Balance's core borrowing journeys as an individual contributor.",
+      "Owned features independently, from research to high-fidelity design and handoff.",
       "Partnered with product and engineering from problem framing to launch.",
     ],
   },
@@ -116,8 +116,8 @@ export const expertise = [
     skills: ["Figma prototypes", "Motion & transitions", "Usability testing", "Rapid iteration"],
   },
   {
-    title: "Design leadership",
-    skills: ["Building & mentoring teams", "Design reviews & quality bar", "Hiring", "Stakeholder alignment"],
+    title: "End-to-end ownership",
+    skills: ["Problem to shipped feature", "Specs & developer handoff", "Design QA in staging", "Stakeholder alignment"],
   },
   {
     title: "Product thinking",
@@ -135,18 +135,18 @@ export const faqs = [
   },
   {
     q: "Are you open to new roles?",
-    teaser: "Yes, design leadership roles.",
-    a: "I'm open to senior product design and design leadership roles, especially in fintech and consumer products. I'm based in Gurugram and comfortable working with distributed teams.", // TODO: confirm
+    teaser: "Yes, senior product design roles.",
+    a: "I'm open to senior product designer roles, especially in fintech and consumer products. I'm based in Gurugram and comfortable working with distributed teams.", // TODO: confirm
   },
   {
-    q: "Do you still design, or only manage?",
-    teaser: "Both. I stay close to the pixels.",
-    a: "Both. I lead the team and the direction, but I still get into Figma, review interactions in detail, and prototype ideas myself. Craft is easier to protect when you still practise it.",
+    q: "How hands-on are you?",
+    teaser: "Fully. I design every screen I ship.",
+    a: "I'm an individual contributor. I own my features end to end: I'm in Figma every day, work out the interactions in detail, and prototype ideas myself.",
   },
   {
     q: "How do you work with product managers and engineers?",
     teaser: "Early, often, and in their tools.",
-    a: "I bring engineers in at the problem stage, not the handoff stage. Designers write specs alongside PMs, annotate edge cases in Figma, and review builds in staging. Fewer surprises, faster sprints.",
+    a: "I bring engineers in at the problem stage, not the handoff stage. I write specs alongside PMs, annotate edge cases in Figma, and review builds in staging. Fewer surprises, faster sprints.",
   },
   {
     q: "Which industries have you designed for?",

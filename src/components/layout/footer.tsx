@@ -58,7 +58,7 @@ export function Footer() {
       <Link
         href="/"
         aria-label="Back to top"
-        className="wordmark block select-none whitespace-nowrap text-center font-display leading-[0.78] tracking-[-0.04em] text-text"
+        className="wordmark block select-none whitespace-nowrap text-center font-logo leading-[0.78] tracking-[-0.04em] text-text"
       >
         <span aria-hidden>{person.name}</span>
       </Link>

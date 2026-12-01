@@ -1,11 +1,12 @@
 import { Section } from "@/components/ui/section";
 import { Reveal, RevealItem } from "@/components/motion/reveal";
 import { ScrollLine } from "@/components/motion/scroll-line";
+import { CountUp } from "@/components/motion/count-up";
 import { education, experience } from "@/content/sections";
 
 export function Experience() {
   return (
-    <Section id="experience" number="05" title="Experience" kicker={<>Eight years, <em>four industries,</em> one through-line.</>}>
+    <Section id="experience" number="05" title="Experience" kicker={<><CountUp value="8" from={1} duration={1.2} steady className="text-accent" /> years, <em>four industries,</em> one through-line.</>}>
       <ScrollLine>
         <ol className="space-y-14 md:space-y-20">
           {experience.map((r) => (

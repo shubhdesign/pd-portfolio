@@ -3,6 +3,7 @@ import { hero } from "@/content/hero";
 import { Magnetic } from "@/components/motion/magnetic";
 import { Spotlight } from "@/components/motion/spotlight";
 import { Portrait } from "@/components/motion/portrait";
+import { ScrollRow } from "@/components/ui/scroll-row";
 import { AiAtWork } from "@/components/motion/ai-at-work";
 
 /**
@@ -16,7 +17,7 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="hero relative flex min-h-[100svh] flex-col justify-end overflow-hidden pb-14 pt-32 md:pb-20"
     >
-      <Portrait src={hero.portrait.src} alt={hero.portrait.alt} />
+      <Portrait src={hero.portrait.src} colorSrc={hero.portrait.colorSrc} alt={hero.portrait.alt} />
       <Spotlight />
 
       <div className="shell relative z-10">
@@ -56,21 +57,21 @@ export function Hero() {
         <AiAtWork />
 
         <div className="mt-10 grid gap-10 md:mt-12 md:grid-cols-[minmax(0,34rem)_1fr] md:items-end">
-          <div>
+          <div className="min-w-0">
             <p className="hero-in t-body text-muted" style={{ "--d": "700ms" } as React.CSSProperties}>
               {hero.intro}
             </p>
-            <ul aria-label="Toolkit" className="mt-6 flex flex-wrap gap-2">
+            <ScrollRow label="Skills" className="mt-6">
               {hero.proof.map((p, k) => (
                 <li
                   key={p}
-                  className="hero-in rounded-full border border-line px-3 py-1 text-xs text-muted"
+                  className="hero-in shrink-0 whitespace-nowrap rounded-full border border-line px-3 py-1 text-xs text-muted"
                   style={{ "--d": `${820 + k * 40}ms` } as React.CSSProperties}
                 >
                   {p}
                 </li>
               ))}
-            </ul>
+            </ScrollRow>
           </div>
 
           <div className="hero-in flex flex-wrap items-center gap-3 md:justify-end" style={{ "--d": "950ms" } as React.CSSProperties}>

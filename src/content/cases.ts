@@ -12,6 +12,7 @@
  * - stats  a row of number cards.
  * - bars   a horizontal bar chart; one value per row, or several with a `legend`.
  * - image  a figure; `quote` a pull quote.
+ * - phone  one real screen inside a 3D phone that sways slowly (src is the screen export).
  * Set `tight: true` on a block to keep it close to the one before (same section).
  */
 type Base = { tight?: boolean };
@@ -20,6 +21,7 @@ export type CaseBlock = Base &
     | { type: "text"; label?: string; heading?: string; body: string[]; note?: string }
     | { type: "image"; src: string; alt: string; caption?: string; wide?: boolean }
     | { type: "quote"; text: string; cite?: string }
+    | { type: "phone"; src: string; width: number; height: number; alt: string; caption?: string }
     | { type: "list"; label: string; heading: string; intro?: string; items: { title: string; body: string; marker?: string }[] }
     | { type: "stats"; items: { value: string; label: string; kicker?: string }[]; note?: string }
     | {
@@ -206,7 +208,7 @@ export const cases: Record<string, CaseStudy> = {
     coverCaption:
       "The journey up to the UPI handoff, old and new, simplified from the shipped designs. App names stand in for each app’s own icon.",
     intro:
-      "AutoPay lets a borrower’s monthly EMI go out automatically through a UPI or bank mandate, and for many of our lending partners it has to be in place before the loan amount is released. When we first launched AutoPay, I led the design of the journey. Once we saw how people actually used it, we went back to work out what to improve, and this redesign is what came out of that.",
+      "AutoPay lets a borrower’s monthly EMI go out automatically through a UPI or bank mandate, and for many of our lending partners it has to be in place before the loan amount is released. When we first launched AutoPay, I designed the journey. Once we saw how people actually used it, we went back to work out what to improve, and this redesign is what came out of that.",
     outcomes: [
       { value: "1,300+", label: "More borrowers set up UPI AutoPay in 47 days, 70.9% against 68.5% on the old design" },
       { value: "49s", label: "Median time to a working mandate, down from 64 seconds" },

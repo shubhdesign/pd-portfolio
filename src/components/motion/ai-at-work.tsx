@@ -11,6 +11,8 @@ const TYPE_MS = 34;
 const logos = {
   figma: { src: "/logos/figma.png", bg: "#000" },
   claude: { src: "/logos/claude.png", bg: "#DA7757" },
+  // TODO: swap for the official Figma Make icon once it's in /public/logos
+  make: { src: "/logos/figma.png", bg: "#000" },
 } as const;
 
 /**
@@ -32,7 +34,7 @@ export function AiAtWork() {
   return (
     <p
       role="img"
-      aria-label="Workflow: designing in Figma and working with Claude, in one loop"
+      aria-label="Workflow: Claude for user stories, scenarios and specs; Figma for journeys and interaction states; Figma Make for AI-assisted prototypes"
       className="ai-line hero-in"
       style={{ "--d": "650ms" } as React.CSSProperties}
     >
@@ -101,7 +103,7 @@ function Typed({ text, reduced }: { text: string; reduced: boolean }) {
     return () => clearInterval(id);
   }, [text, reduced]);
   return (
-    <span aria-hidden className="min-w-0 truncate text-muted">
+    <span aria-hidden className="ai-text min-w-0 text-muted">
       {text.slice(0, n)}
       <span className="ai-caret" />
     </span>

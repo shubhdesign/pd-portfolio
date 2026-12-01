@@ -45,7 +45,7 @@ export function Contact() {
         {/* Rotating headline. A fixed-height stage stops the layout from jumping between variants. */}
         <div className="relative mb-14 grid md:mb-20" aria-live="off">
           {contact.headlines.map((h) => (
-            <span key={h} aria-hidden className="t-display invisible col-start-1 row-start-1 max-w-[16ch]">
+            <span key={h} aria-hidden className="t-display invisible col-start-1 row-start-1 !text-[min(6rem,calc(100cqw/13.2))]">
               {h}
             </span>
           ))}
@@ -58,7 +58,7 @@ export function Contact() {
                 initial="enter"
                 animate="center"
                 exit="exit"
-                className="t-display absolute left-0 top-0 block max-w-[16ch]"
+                className="t-display absolute left-0 top-0 block !text-[min(6rem,calc(100cqw/13.2))]"
               >
                 {contact.headlines[i]}
               </m.span>
