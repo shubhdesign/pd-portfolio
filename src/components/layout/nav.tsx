@@ -124,6 +124,7 @@ export function Nav() {
                   <Link
                     href={l.href}
                     onClick={() => setOpen(false)}
+                    {...(l.href === person.resume ? { target: "_blank", rel: "noopener" } : {})}
                     className="flex items-baseline gap-4 py-5 active:text-accent"
                   >
                     <span className="t-label w-8">{String(i + 1).padStart(2, "0")}</span>

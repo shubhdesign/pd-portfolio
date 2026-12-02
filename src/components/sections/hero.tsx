@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { TransitionLink as Link } from "@/components/motion/transition-link";
 import { hero } from "@/content/hero";
 import { Magnetic } from "@/components/motion/magnetic";
 import { Spotlight } from "@/components/motion/spotlight";
@@ -17,8 +17,9 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="hero relative flex min-h-[100svh] flex-col justify-end overflow-hidden pb-14 pt-32 md:pb-20"
     >
-      <Portrait src={hero.portrait.src} colorSrc={hero.portrait.colorSrc} alt={hero.portrait.alt} />
+      {/* Dot field first, so the photo sits over it and the dots never cross the portrait */}
       <Spotlight />
+      <Portrait src={hero.portrait.src} colorSrc={hero.portrait.colorSrc} alt={hero.portrait.alt} />
 
       <div className="shell relative z-10">
         <div className="relative">
@@ -34,17 +35,31 @@ export function Hero() {
               const idx = i++;
               return (
                 <span key={`${s}-${k}`}>
-                  <span className="word-mask">
+                  <span className={`word-mask ${w === "AI" ? "word-mask--ai" : ""}`}>
                     <span
                       className={[
                         "word",
                         seg.italic ? "italic" : "",
                         seg.muted ? "text-muted" : "",
-                        seg.italic && !seg.mark ? "sheen" : "",
                       ].join(" ")}
                       style={{ "--i": idx } as React.CSSProperties}
                     >
-                      {w}
+                      {/* "AI" lifts off like a rocket (exhaust flare, speed trails); "speed." dashes in its wake */}
+                      {w === "AI" ? (
+                        <span className="ai-rocket">
+                          <span aria-hidden className="ai-flame" />
+                          <span aria-hidden className="ai-trail">
+                            <i style={{ "--k": 0 } as React.CSSProperties} />
+                            <i style={{ "--k": 1 } as React.CSSProperties} />
+                            <i style={{ "--k": 2 } as React.CSSProperties} />
+                          </span>
+                          <span className="ai-glyph">{w}</span>
+                        </span>
+                      ) : seg.italic && !seg.mark ? (
+                        <span className="sheen speed">{w}</span>
+                      ) : (
+                        w
+                      )}
                       {seg.mark && k === seg.text.split(" ").length - 1 && <Scribble />}
                     </span>
                   </span>{" "}

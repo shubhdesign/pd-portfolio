@@ -13,7 +13,7 @@ export const whatIDo = {
 
 // ── № 04 About ────────────────────────────────────────────────────────────
 export const about = {
-  kicker: "I'm a UXer. I design sandwiches.",
+  kicker: "I'm a product designer. I make the complicated feel simple.",
   // TODO: review narrative with Shubham; facts below come from his LinkedIn profile
   paragraphs: [
     "I've been designing products since 2018, across agritech, edtech, commerce and fintech. Different industries, same job: make something complicated feel simple enough to trust.",

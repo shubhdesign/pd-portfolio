@@ -7,9 +7,10 @@ export const person = {
   timeZone: "Asia/Kolkata",
   timeZoneLabel: "IST",
   email: "shubhamverma80@gmail.com",
-  // TODO: replace with real booking link (Cal.com / Calendly)
-  bookingUrl: "mailto:shubhamverma80@gmail.com?subject=Let%27s%20talk",
-  resume: "/resume.pdf",
+  phone: "+91 98182 10536", // shown
+  phoneHref: "tel:+919818210536",
+  bookingUrl: "/book", // the booking page (src/app/book)
+  resume: "/Shubham_Soni_CV.pdf",
   edition: "Edition 2026",
   version: "v1.0",
   status: "Open to product design roles", // TODO: confirm Shubham is open to roles,
@@ -23,9 +24,7 @@ export const navLinks = [
 ];
 
 export const socials = [
-  // TODO: confirm LinkedIn slug (from the profile export) and add the others
   { label: "LinkedIn", href: "https://www.linkedin.com/in/shubham-soni-43514476" },
-  { label: "Dribbble", href: "https://dribbble.com/TODO" },
-  { label: "X", href: "https://x.com/TODO" },
-  { label: "Read.cv", href: "https://read.cv/TODO" },
+  { label: "Dribbble", href: "https://dribbble.com/ShubhamLM" },
+  { label: "Behance", href: "https://www.behance.net/shubhamlm" },
 ];

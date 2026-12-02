@@ -13,6 +13,7 @@ export function Section({
   children,
   className = "",
   kickerClassName = "t-h1 max-w-[18ch]",
+  kickerGap = "mb-16 md:mb-24",
 }: {
   id: string;
   number: string;
@@ -22,9 +23,11 @@ export function Section({
   className?: string;
   /** Extra classes for the kicker heading. Size with `cqw` (the column is a size container). */
   kickerClassName?: string;
+  /** Space between the kicker heading and the section's content. */
+  kickerGap?: string;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={`scroll-mt-20 border-t border-line py-[var(--section-y)] ${className}`}>
+    <section id={id} aria-labelledby={`${id}-title`} className={`scroll-mt-[calc(6rem-var(--section-y))] border-t border-line py-[var(--section-y)] ${className}`}>
       <div className="shell grid gap-y-8 md:grid-cols-[9rem_minmax(0,1fr)] lg:grid-cols-[12rem_minmax(0,1fr)]">
         <div className="md:relative">
           <p className="t-label section-numeral md:sticky md:top-28">
@@ -34,7 +37,7 @@ export function Section({
         </div>
         <div className="@container min-w-0">
           {kicker && (
-            <Reveal className="mb-16 md:mb-24">
+            <Reveal className={kickerGap}>
               <RevealItem>
                 <h2 id={`${id}-title`} className={kickerClassName}>
                   {kicker}

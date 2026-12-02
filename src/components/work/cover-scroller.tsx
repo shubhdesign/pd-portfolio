@@ -1,32 +1,73 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { WipeImage } from "@/components/motion/wipe-image";
+import { PanImage } from "./pan-image";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
+
+/** How long a still slide stays up before autoplay moves on. */
+const DWELL = 4200;
 
 /**
  * First-fold cover for a case page. One image renders as a plain cover; several become a
  * horizontal snap scroller with arrows, a counter and a progress line (same look as the work carousel).
  * Slides are 16:10. The first image (the 2:1 cover) fills the slide; the rest are shown whole,
  * never cropped. `lead` puts a custom slide (like the animated phone) in front of the images, and
- * `boards` (wide Figma boards, shown whole and framed on the slide) come right after it.
+ * `extra` slides (like the animated flow board) come right after it.
  */
-export type CoverBoard = { src: string; width: number; height: number; alt: string };
 
 export function CoverScroller({
   images,
   title,
   lead,
-  boards = [],
+  extra = [],
+  whole = false,
+  autoplay = false,
+  pan,
 }: {
   images: string[];
   title: string;
   lead?: React.ReactNode;
-  boards?: CoverBoard[];
+  extra?: React.ReactNode[];
+  /** Show every image whole (none cropped) at high quality, for finished compositions */
+  whole?: boolean;
+  /** Move through the slides by itself while the carousel is on screen (loops; pauses on hover) */
+  autoplay?: boolean;
+  /** A very wide image in `images` to show at full height, panning across it, instead of shrunk to fit */
+  pan?: { src: string; width: number; height: number };
 }) {
   const track = useRef<HTMLUListElement>(null);
+  const root = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
-  const before = (lead ? 1 : 0) + boards.length;
+  const [inView, setInView] = useState(false);
+  const [hover, setHover] = useState(false);
+  const reduced = useReducedMotion();
+  const before = (lead ? 1 : 0) + extra.length;
   const count = images.length + before;
+  const panIndex = pan ? images.indexOf(pan.src) + before : -1;
+  const play = autoplay && !reduced && inView;
+
+  useEffect(() => {
+    const el = root.current;
+    if (!autoplay || !el) return;
+    const io = new IntersectionObserver(([e]) => setInView(e.intersectionRatio >= 0.5), { threshold: [0, 0.5, 1] });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [autoplay]);
+
+  const show = (n: number) => {
+    const el = track.current;
+    if (!el) return;
+    el.scrollTo({ left: n * el.clientWidth, behavior: reduced ? "auto" : "smooth" });
+  };
+
+  // Still slides advance on a timer; the panning slide advances when its pan ends.
+  useEffect(() => {
+    if (!play || hover || active === panIndex) return;
+    const id = window.setTimeout(() => show((active + 1) % count), DWELL);
+    return () => window.clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [play, hover, active, panIndex, count]);
   if (count < 2) {
     return <WipeImage src={images[0]} alt={`${title}: key screens`} preload className="aspect-[16/10] md:aspect-[16/8]" sizes="100vw" />;
   }
@@ -40,15 +81,21 @@ export function CoverScroller({
   const go = (dir: -1 | 1) => {
     const el = track.current;
     if (!el) return;
-    const next = Math.max(0, Math.min(count - 1, active + dir));
-    el.scrollTo({ left: next * el.clientWidth, behavior: "smooth" });
+    show(Math.max(0, Math.min(count - 1, active + dir)));
   };
 
   const pad = (n: number) => String(n).padStart(2, "0");
   const slide = "relative aspect-[16/10] w-full shrink-0 snap-start overflow-hidden bg-surface";
 
   return (
-    <div role="region" aria-roledescription="carousel" aria-label={`${title} screens`}>
+    <div
+      ref={root}
+      role="region"
+      aria-roledescription="carousel"
+      aria-label={`${title} screens`}
+      onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)}
+      onPointerLeave={() => setHover(false)}
+    >
       <ul
         ref={track}
         onScroll={onScroll}
@@ -64,18 +111,28 @@ export function CoverScroller({
             {lead}
           </li>
         )}
-        {boards.map((b, i) => (
-          <li key={b.src} className={`${slide} cover-board`} aria-roledescription="slide" aria-label={`${i + 1 + (lead ? 1 : 0)} of ${count}`}>
-            <span className="cover-board-frame" style={{ aspectRatio: `${b.width} / ${b.height}` }}>
-              <Image src={b.src} alt={b.alt} fill quality={92} sizes="(min-width: 1408px) 1320px, 94vw" className="object-cover" />
-            </span>
+        {extra.map((node, i) => (
+          <li key={i} className={slide} aria-roledescription="slide" aria-label={`${i + 1 + (lead ? 1 : 0)} of ${count}`}>
+            {node}
           </li>
         ))}
         {images.map((src, i) => {
           const n = i + 1 + before;
           return (
             <li key={src} className={slide} aria-roledescription="slide" aria-label={`${n} of ${count}`}>
-              <Image src={src} alt={`${title}: key screens, ${n} of ${count}`} fill sizes="100vw" preload={n === 1} className={i === 0 ? "object-cover" : "object-contain"} />
+              {pan?.src === src ? (
+                <PanImage
+                  src={src}
+                  alt={`${title}: key screens, ${n} of ${count}`}
+                  width={pan.width}
+                  height={pan.height}
+                  active={play && active === n - 1}
+                  reduced={reduced}
+                  onDone={() => show((n) % count)}
+                />
+              ) : (
+                <Image src={src} alt={`${title}: key screens, ${n} of ${count}`} fill sizes="100vw" preload={n === 1} quality={whole ? 92 : undefined} className={i === 0 && !whole ? "object-cover" : "object-contain"} />
+              )}
             </li>
           );
         })}

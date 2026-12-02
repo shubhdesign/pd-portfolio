@@ -8,7 +8,7 @@ import { isExternal, projectHref } from "@/lib/project-href";
  * panel rises from the bottom with Year / Role / Sector and the case link. On touch screens
  * the panel is simply open and a tap goes straight to the case. Pure CSS (see "Reveal card").
  */
-export function RevealCard({ project, featured, onClickCapture }: { project: Project; featured?: boolean; onClickCapture?: React.MouseEventHandler }) {
+export function RevealCard({ project, onClickCapture }: { project: Project; onClickCapture?: React.MouseEventHandler }) {
   const external = isExternal(project);
   return (
     <TransitionLink
@@ -26,6 +26,7 @@ export function RevealCard({ project, featured, onClickCapture }: { project: Pro
         fill
         draggable={false}
         sizes="(min-width: 1024px) 26rem, 82vw"
+        quality={92}
         className="reveal-cover object-cover"
       />
       <div className="reveal-shade absolute inset-0" />
@@ -34,9 +35,15 @@ export function RevealCard({ project, featured, onClickCapture }: { project: Pro
         <span className="t-label">
           <span className="text-accent">{project.index}</span> / {project.sector}
         </span>
-        {featured && (
-          <span className="rounded-full border border-text/15 bg-bg/40 px-2.5 py-1 text-[0.6875rem] text-accent backdrop-blur">
-            Featured
+        {project.status === "live" && (
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-text/15 bg-bg/40 px-2.5 py-1 text-[0.6875rem] text-accent backdrop-blur">
+            <span className="live-dot" aria-hidden />
+            Live
+          </span>
+        )}
+        {project.status === "upcoming" && (
+          <span className="rounded-full border border-text/15 bg-bg/40 px-2.5 py-1 text-[0.6875rem] text-muted backdrop-blur">
+            Upcoming
           </span>
         )}
       </div>

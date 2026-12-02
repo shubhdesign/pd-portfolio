@@ -12,7 +12,11 @@ import { WipeImage } from "@/components/motion/wipe-image";
 import { Magnetic } from "@/components/motion/magnetic";
 import { RotatingPhone } from "@/components/work/rotating-phone";
 import { UpiAutopayDemo } from "@/components/work/upi-autopay-demo";
+import { FlowBoard } from "@/components/work/flow-board";
+import { EiDemo } from "@/components/work/ei-demo";
+import { EiBoard } from "@/components/work/ei-board";
 import { CoverScroller } from "@/components/work/cover-scroller";
+import { CoverFocus } from "@/components/work/cover-focus";
 
 // Every internal case page is pre-rendered at build time; unknown slugs 404.
 export const dynamicParams = false;
@@ -78,24 +82,42 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
         </Reveal>
       </header>
 
-      <div className="shell">
+      <CoverFocus hold={p.slug !== "video-kyc-ios"}>
         <CoverScroller
-          images={[p.cover, ...(p.covers ?? [])]}
+          images={p.slug === "upi-autopay" || p.slug === "embedded-insurance" ? [] : [p.cover, ...(p.covers ?? [])]}
           title={p.title}
-          boards={p.coverBoards}
-          lead={p.slug === "upi-autopay" ? <UpiAutopayDemo alt={p.coverPhone?.alt ?? p.title} /> : p.coverPhone && <RotatingPhone {...p.coverPhone} fill priority />}
+          whole={p.slug === "video-kyc-ios"}
+          autoplay={p.slug === "video-kyc-ios"}
+          pan={p.slug === "video-kyc-ios" ? { src: "/work/vkyc/03-flow.webp", width: 12012, height: 3400 } : undefined}
+          extra={p.slug === "upi-autopay" ? [<FlowBoard key="flow-board" />] : p.slug === "embedded-insurance" ? [<EiBoard key="ei-board" />] : undefined}
+          lead={
+            p.slug === "upi-autopay" ? (
+              <UpiAutopayDemo alt={p.coverPhone?.alt ?? p.title} />
+            ) : p.slug === "embedded-insurance" ? (
+              <EiDemo alt={p.coverPhone?.alt ?? p.title} />
+            ) : (
+              p.coverPhone && <RotatingPhone {...p.coverPhone} fill priority />
+            )
+          }
         />
-        {study?.coverCaption && <p className="t-caption mt-4 max-w-[80ch]">{study.coverCaption}</p>}
-      </div>
+        {study?.coverCaption && (
+          <p className={`t-caption mt-4 max-w-[80ch] ${p.slug === "video-kyc-ios" ? "mx-auto text-center" : ""}`}>{study.coverCaption}</p>
+        )}
+      </CoverFocus>
 
       {study ? (
         <>
           <section aria-label="Outcomes" className="shell py-20 md:py-28">
-            <p className="t-body mx-auto max-w-[56ch] text-center text-text md:text-xl">{study.intro}</p>
+            <p className="t-body text-center text-text md:text-xl">{study.intro}</p>
             <Reveal as="dl" className="mt-16 grid grid-cols-2 border-l border-t border-line md:grid-cols-4">
               {study.outcomes.map((o) => (
-                <RevealItem key={o.label} className="border-b border-r border-line p-5 md:p-8">
-                  <dd className="font-display text-[clamp(2.5rem,5vw,4.5rem)] leading-none">
+                <RevealItem key={o.label} className={`@container relative border-b border-r border-line p-5 md:p-8 ${o.updated ? "bg-accent/[0.06]" : ""}`}>
+                  {o.updated && <span className="t-label mb-2 block !text-[0.625rem] text-accent md:absolute md:right-4 md:top-4 md:mb-0">Updated</span>}
+                  {/* One line always: long values like "₹1.07 Cr" step down just enough to fit the cell */}
+                  <dd
+                    className="whitespace-nowrap font-display leading-none text-accent"
+                    style={{ fontSize: `min(clamp(2.5rem, 5vw, 4.5rem), ${(100 / (o.value.length * 0.6)).toFixed(1)}cqw)` }}
+                  >
                     <CountUp value={o.value} />
                   </dd>
                   <dt className="t-caption mt-4">{o.label}</dt>
@@ -124,7 +146,7 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
             <span className="t-display block whitespace-nowrap !text-[min(5.5rem,7vw)] transition-colors duration-500 group-hover:text-accent">{next.title}</span>
           </span>
           <span className="relative hidden aspect-[4/3] w-64 overflow-hidden rounded-[4px] md:block">
-            <Image src={next.thumb} alt={`${next.title} thumbnail`} fill sizes="256px" className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-110" />
+            <Image src={next.thumb} alt={`${next.title} thumbnail`} fill sizes="256px" quality={92} className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-110" />
           </span>
         </TransitionLink>
       </nav>
@@ -151,9 +173,9 @@ function CaseCta({ label }: { label: string }) {
         </RevealItem>
         <RevealItem className="mt-10 flex flex-wrap items-center justify-center gap-3">
           <Magnetic>
-            <a href={person.bookingUrl} target="_blank" rel="noopener" className="btn-primary group">
+            <TransitionLink href={person.bookingUrl} className="btn-primary group">
               Book a 20-min call <span className="btn-arrow" aria-hidden>→</span>
-            </a>
+            </TransitionLink>
           </Magnetic>
           <a href={`mailto:${person.email}`} className="btn-ghost group">
             Email me <span className="btn-arrow" aria-hidden>→</span>
@@ -161,6 +183,25 @@ function CaseCta({ label }: { label: string }) {
         </RevealItem>
       </Reveal>
     </section>
+  );
+}
+
+/** Text with ==updated figures== highlighted in the accent. */
+function Marked({ text }: { text: string }) {
+  const parts = text.split(/==(.+?)==/g);
+  if (parts.length === 1) return <>{text}</>;
+  return (
+    <>
+      {parts.map((p, i) =>
+        i % 2 ? (
+          <mark key={i} className="rounded-[2px] bg-accent/15 px-1 text-accent" title="Updated figure">
+            {p}
+          </mark>
+        ) : (
+          p
+        ),
+      )}
+    </>
   );
 }
 
@@ -187,7 +228,7 @@ function Block({ block }: { block: CaseBlock }) {
             )}
             {block.body.map((para, i) => (
               <RevealItem as="p" key={i} className="t-body mb-5 text-muted">
-                {para}
+                <Marked text={para} />
               </RevealItem>
             ))}
             {block.note && (
@@ -234,9 +275,10 @@ function Block({ block }: { block: CaseBlock }) {
           <div>
             <Reveal className={`grid gap-4 ${block.items.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"}`}>
               {block.items.map((it) => (
-                <RevealItem key={it.value + it.label} className="rounded-[4px] border border-line p-6 md:p-7">
+                <RevealItem key={it.value + it.label} className={`relative rounded-[4px] border p-6 md:p-7 ${it.updated ? "border-accent/60 bg-accent/[0.06]" : "border-line"}`}>
+                  {it.updated && <span className="t-label absolute right-4 top-4 !text-[0.625rem] text-accent">Updated</span>}
                   {it.kicker && <p className="t-label mb-3 text-accent">{it.kicker}</p>}
-                  <p className="font-display text-[clamp(2rem,3.5vw,3rem)] leading-none">
+                  <p className="font-display text-[clamp(2rem,3.5vw,3rem)] leading-none text-accent">
                     <CountUp value={it.value} />
                   </p>
                   <p className="t-caption mt-3">{it.label}</p>
@@ -291,6 +333,13 @@ function Block({ block }: { block: CaseBlock }) {
         </Row>
       );
     }
+    case "board":
+      // Same frame as the cover slide it copies: 16:10, full content width
+      return (
+        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px] bg-surface">
+          <FlowBoard shots={block.shots} label={block.label} />
+        </div>
+      );
     case "image":
       return (
         <figure className={block.wide ? "" : "md:ml-[12rem]"}>

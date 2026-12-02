@@ -24,7 +24,7 @@ const S = "/work/upi-flow";
 const roboto = Roboto({ subsets: ["latin"], weight: ["400", "500"], display: "swap" });
 const SCREENS = ["landing", "selected", "mandate", "review", "pin", "status", "loan"] as const;
 type Screen = (typeof SCREENS)[number];
-type Hand = { x: number; y: number; on: boolean; press: boolean };
+export type Hand = { x: number; y: number; on: boolean; press: boolean; d?: number };
 
 const at = (x: number, y: number, w: number, h: number, extra?: Record<string, string | number>) =>
   ({ "--x": x, "--y": y, "--w": w, "--h": h, ...extra }) as React.CSSProperties;
@@ -299,14 +299,14 @@ export function UpiAutopayDemo({ alt }: { alt: string }) {
 }
 
 /** A plain pointing hand: one white silhouette, outlined and shadowed with CSS. Tip at (28.5, 3). */
-function HandIcon({ hand }: { hand: Hand }) {
+export function HandIcon({ hand }: { hand: Hand }) {
   return (
     <svg
       aria-hidden
       className="flow-hand"
       data-on={hand.on}
       data-press={hand.press}
-      style={{ "--hx": hand.x, "--hy": hand.y } as React.CSSProperties}
+      style={{ "--hx": hand.x, "--hy": hand.y, ...(hand.d ? { "--hd": `${hand.d}ms`, "--he": "cubic-bezier(0.45, 0, 0.55, 1)" } : {}) } as React.CSSProperties}
       viewBox="0 0 64 80"
       fill="#fff"
     >

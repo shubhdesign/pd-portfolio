@@ -37,7 +37,7 @@ export function RotatingPhone({
   screen?: React.ReactNode;
   /** Layers floating just above the glass and free to leave it, like a hand. */
   above?: React.ReactNode;
-  /** Called once, when the stage first scrolls into view (same moment as the light sweep). */
+  /** Called once, when the stage is first fully in view (same moment as the light sweep). */
   onEnter?: () => void;
   /** Ease the phone back so the whole device shows. */
   zoomed?: boolean;
@@ -57,12 +57,14 @@ export function RotatingPhone({
     if (!el) return;
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) return;
+        // Start only once the stage is fully on screen (or fills the screen, if it is taller)
+        const need = Math.min(0.97, (window.innerHeight * 0.97) / entry.boundingClientRect.height);
+        if (!entry.isIntersecting || entry.intersectionRatio < need) return;
         el.dataset.welcome = "play";
         io.disconnect();
         enter.current?.();
       },
-      { threshold: 0.45 },
+      { threshold: Array.from({ length: 21 }, (_, i) => 0.5 + i * 0.025) },
     );
     io.observe(el);
     return () => io.disconnect();

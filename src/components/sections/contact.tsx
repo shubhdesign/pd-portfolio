@@ -9,6 +9,7 @@ import { person, socials } from "@/content/site";
 import { ticker } from "@/lib/motion";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { RollText } from "@/components/ui/roll-link";
+import { TransitionLink } from "@/components/motion/transition-link";
 
 const INTERVAL = 3800;
 
@@ -20,9 +21,9 @@ export function Contact() {
 
   useEffect(() => {
     if (paused) return;
-    const id = setInterval(() => setI((n) => (n + 1) % contact.headlines.length), reduced ? INTERVAL * 1.5 : INTERVAL);
-    return () => clearInterval(id);
-  }, [paused, reduced]);
+    const id = setTimeout(() => setI((n) => (n + 1) % contact.headlines.length), reduced ? INTERVAL * 1.5 : INTERVAL);
+    return () => clearTimeout(id);
+  }, [i, paused, reduced]);
 
   const copy = async () => {
     try {
@@ -64,19 +65,29 @@ export function Contact() {
               </m.span>
             </AnimatePresence>
           </div>
-          <div className="mt-6 flex gap-1.5" aria-hidden>
-            {contact.headlines.map((_, k) => (
-              <span key={k} className="relative h-px w-10 overflow-hidden bg-line">
-                {k === i && (
-                  <m.span
-                    key={`${i}-${paused}`}
-                    className="absolute inset-0 origin-left bg-text"
-                    initial={{ scaleX: paused ? 1 : 0 }}
-                    animate={{ scaleX: 1 }}
-                    transition={{ duration: paused || reduced ? 0 : INTERVAL / 1000, ease: "linear" }}
-                  />
-                )}
-              </span>
+          {/* Indicators: each one jumps to its headline. The hit area is taller than the line for touch. */}
+          <div className="-ml-1 mt-3 flex" role="group" aria-label="Headlines">
+            {contact.headlines.map((h, k) => (
+              <button
+                key={k}
+                type="button"
+                onClick={() => setI(k)}
+                aria-label={`Show headline ${k + 1} of ${contact.headlines.length}: ${h}`}
+                aria-current={k === i ? "true" : undefined}
+                className="group/dot px-1 py-3"
+              >
+                <span className={`relative block h-px w-10 overflow-hidden transition-[background-color,height] duration-200 group-hover/dot:h-[3px] ${k === i ? "bg-line" : "bg-line group-hover/dot:bg-muted"}`}>
+                  {k === i && (
+                    <m.span
+                      key={`${i}-${paused}`}
+                      className="absolute inset-0 origin-left bg-text"
+                      initial={{ scaleX: paused ? 1 : 0 }}
+                      animate={{ scaleX: 1 }}
+                      transition={{ duration: paused || reduced ? 0 : INTERVAL / 1000, ease: "linear" }}
+                    />
+                  )}
+                </span>
+              </button>
             ))}
           </div>
         </div>
@@ -86,11 +97,11 @@ export function Contact() {
             <p className="t-body max-w-[46ch] text-muted">{contact.blurb}</p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Magnetic>
-                <a href={person.bookingUrl} target="_blank" rel="noopener" className="btn-primary group">
+                <TransitionLink href={person.bookingUrl} className="btn-primary group">
                   <span className="live-dot !bg-bg after:!bg-bg" aria-hidden />
                   {contact.cta}
                   <span className="btn-arrow" aria-hidden>→</span>
-                </a>
+                </TransitionLink>
               </Magnetic>
               <div className="flex items-center rounded-full border border-line">
                 <a href={`mailto:${person.email}`} className="py-3 pl-5 pr-3 text-sm transition-colors hover:text-accent">
@@ -116,6 +127,10 @@ export function Contact() {
                   </AnimatePresence>
                 </button>
               </div>
+              <a href={person.phoneHref} className="flex items-center gap-3 rounded-full border border-line px-5 py-3 text-sm transition-colors hover:text-accent">
+                <span className="text-xs text-muted">Mobile</span>
+                {person.phone}
+              </a>
             </div>
           </RevealItem>
           <RevealItem>

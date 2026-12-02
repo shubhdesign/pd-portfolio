@@ -1,3 +1,4 @@
+import type { Shot } from "@/components/work/flow-board";
 /**
  * Case study bodies, keyed by project slug. The /work/[slug] template renders these blocks
  * in order. A project without an entry here still gets a page (header + cover + "write-up
@@ -14,6 +15,8 @@
  * - image  a figure; `quote` a pull quote.
  * - phone  one real screen inside a 3D phone that sways slowly (src is the screen export).
  * Set `tight: true` on a block to keep it close to the one before (same section).
+ * Recently updated figures are highlighted: wrap text in ==double equals== inside a text block, or set
+ * `updated: true` on a stat. Remove the markers to drop the highlight.
  */
 type Base = { tight?: boolean };
 export type CaseBlock = Base &
@@ -23,7 +26,9 @@ export type CaseBlock = Base &
     | { type: "quote"; text: string; cite?: string }
     | { type: "phone"; src: string; width: number; height: number; alt: string; caption?: string }
     | { type: "list"; label: string; heading: string; intro?: string; items: { title: string; body: string; marker?: string }[] }
-    | { type: "stats"; items: { value: string; label: string; kicker?: string }[]; note?: string }
+    | { type: "stats"; items: { value: string; label: string; kicker?: string; updated?: boolean }[]; note?: string }
+    /** The arc carousel of screens (same component and behaviour as the UPI AutoPay cover's second slide). */
+    | { type: "board"; label: string; shots: Shot[] }
     | {
         type: "bars";
         title: string;
@@ -38,7 +43,7 @@ export type CaseStudy = {
   details: { k: string; v: string }[]; // shown after Year and Role at the top of the page
   coverCaption?: string;
   intro: string;
-  outcomes: { value: string; label: string }[];
+  outcomes: { value: string; label: string; updated?: boolean }[];
   outcomesNote?: string;
   blocks: CaseBlock[];
 };
@@ -55,12 +60,12 @@ export const cases: Record<string, CaseStudy> = {
     intro:
       "Anyone taking a loan with True Balance can now add a small insurance plan with health benefits and accident cover, paid through their EMIs. The business wanted to find out whether insurance could grow into a real line of revenue. My job was to make it something people could choose with full knowledge, without getting in the way of the loan they came for.",
     outcomes: [
-      { value: "38.6%", label: "Of loans that could show insurance ended up with it" },
-      { value: "−0.38%", label: "In loans disbursed after adding insurance, compared with users who never saw it" },
+      { value: "38.6%", label: "Of borrowers who were shown insurance added it to their loan, about 4 in 10" },
+      { value: "~28 lakh", label: "Loan applications in a random test. Showing insurance made no real difference to how many loans went out" },
       { value: "33%", label: "Of people who skipped it added it at the second prompt" },
       { value: "₹1.07 Cr", label: "Premium collected from launch to 18 November, including GST" },
     ],
-    outcomesNote: "Android only. Adoption, second prompt and premium: 30 Sep to 18 Nov 2026.",
+    outcomesNote: "Android only. Adoption, second prompt and premium: 30 Sep to 18 Nov 2026. Random test: 27,93,151 applications, 1 to 27 Oct 2026.",
     blocks: [
       {
         type: "text",
@@ -205,17 +210,15 @@ export const cases: Record<string, CaseStudy> = {
       { k: "Tested", v: "A/B test, Sep to Nov 2026" },
       { k: "Worked with", v: "Product and Engineering" },
     ],
-    coverCaption:
-      "The journey up to the UPI handoff, old and new, simplified from the shipped designs. App names stand in for each app’s own icon.",
     intro:
       "AutoPay lets a borrower’s monthly EMI go out automatically through a UPI or bank mandate, and for many of our lending partners it has to be in place before the loan amount is released. When we first launched AutoPay, I designed the journey. Once we saw how people actually used it, we went back to work out what to improve, and this redesign is what came out of that.",
     outcomes: [
-      { value: "1,300+", label: "More borrowers set up UPI AutoPay in 47 days, 70.9% against 68.5% on the old design" },
+      { value: "₹6.6 Cr", label: "More disbursed every month at full rollout, about 4,100 extra loans", updated: true },
+      { value: "94.29%", label: "Of loans disbursed with the new design, up from 93.21%", updated: true },
       { value: "49s", label: "Median time to a working mandate, down from 64 seconds" },
       { value: "2", label: "Steps before the UPI app opens, down from four" },
-      { value: "2.9%", label: "Lost before reaching the UPI app, down from 5.1%" },
     ],
-    outcomesNote: "Android A/B test, about 55,000 users in each group, 30 September to 15 November 2026.",
+    outcomesNote: "Android A/B tests. Highlighted: about 109,000 loans, 15 October to 30 November 2026; ₹6.6 Cr is the estimate at November volumes (range ₹4.9 to 8.4 Cr). Time and steps: about 55,000 users in each group, 30 September to 15 November 2026.",
     blocks: [
       {
         type: "text",
@@ -300,18 +303,28 @@ export const cases: Record<string, CaseStudy> = {
         ],
       },
       {
-        type: "image",
+        type: "board",
         tight: true,
-        src: "/work/upi-autopay-failure.jpg",
-        alt: "AutoPay setup unsuccessful screen: it names the wrong bank account, gives a pro tip to use the loan’s bank account, and offers Retry AutoPay or Explore other loan options",
-        caption: "A failure that names the reason, the account to use and the attempts left.",
+        label: "UPI AutoPay failure",
+        // Exported from Figma ("Failure reasons") at 3x, unchanged, in the file's order
+        shots: [
+          { screen: "/work/upi-fail/s1.png", name: "Couldn’t complete, try again", w: 1080, h: 2400 },
+          { screen: "/work/upi-fail/s2.png", name: "Insufficient funds", w: 1080, h: 2400 },
+          { screen: "/work/upi-fail/s3.png", name: "Didn’t complete in time", w: 1080, h: 2400 },
+          { screen: "/work/upi-fail/s4.png", name: "Account blocked or frozen", w: 1080, h: 2400 },
+          { screen: "/work/upi-fail/s5.png", name: "Wrong bank account, last attempt", w: 1080, h: 2400 },
+          { screen: "/work/upi-fail/s6.png", name: "No attempts left", w: 1080, h: 2400 },
+          { screen: "/work/upi-fail/s7.png", name: "Try a UPI app instead", w: 1080, h: 2400 },
+          { screen: "/work/upi-fail/s8.png", name: "Last attempt, retry with debit card", w: 1080, h: 2400 },
+        ],
       },
       {
         type: "text",
         label: "Results",
         heading: "What the A/B test showed.",
         body: [
-          "Both designs ran side by side on Android with loans split evenly between them. The new design turned 70.9% of people into a UPI mandate against 68.5% on the old one. With around 55,000 people in each group, a gap that size is very unlikely to be chance.",
+          "The number that matters most is money reaching borrowers. With loans split evenly between the two designs, ==94.29% of loans were disbursed on the new design against 93.21% on the old one==, a gain of ==1.08 points==. At full rollout that’s ==about 4,100 more loans, roughly ₹6.6 Cr, every month==. It showed up in all five customer segments, and most for first-time applicants, ==up 2.95 points==. No risk check was loosened to get there: AutoPay is still required before disbursal, and loan sizes didn’t change.",
+          "The earlier read of the test, with around 55,000 people in each group, showed where that came from: the new design turned 70.9% of people into a UPI mandate against 68.5% on the old one.",
         ],
       },
       {
@@ -329,16 +342,17 @@ export const cases: Record<string, CaseStudy> = {
         type: "stats",
         tight: true,
         items: [
-          { value: "98.3%", label: "Chose UPI in the new design, up from 96.5%" },
+          { value: "98.7%", label: "Of successful mandates were UPI in the new design, up from 96.9%", updated: true },
           { value: "53.8%", label: "Got through on their first attempt, up from 51.4%" },
           { value: "93.1%", label: "Finished within an hour, up from 91.3%" },
         ],
+        note: "Highlighted figures are from the final A/B read: about 109,000 loans, 15 October to 30 November 2026.",
       },
       {
         type: "text",
         tight: true,
         body: [
-          "Two numbers keep this honest. Registrations by any method rose by a smaller 0.9 points, because some people who moved to UPI would have finished with a card anyway. And slightly fewer people retried after a failure, 59.2% against 62.1%. We don’t know why yet.",
+          "Two numbers keep this honest. Loans with a successful mandate, by any method, rose by a smaller ==1.4 points, from 91.8% to 93.2%==, because some people who moved to UPI would have finished with a card anyway. And slightly fewer people retried after a failure, 59.2% against 62.1%. We don’t know why yet.",
         ],
         note: "Test and internal accounts couldn’t be filtered out of the data, and about a third of successful UPI setups don’t record which app was used.",
       },

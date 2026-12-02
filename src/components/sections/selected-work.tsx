@@ -3,7 +3,7 @@ import { Work } from "@/components/work/work";
 
 export function SelectedWork() {
   return (
-    <Section id="work" number="03" title="Selected work" kicker={<>Selected work, <em className="whitespace-nowrap">2019-2026</em></>}>
+    <Section id="work" number="03" title="Selected work" kicker={<>Case studies, <em className="whitespace-nowrap">problem to launch.</em></>} kickerGap="mb-8 md:mb-10">
       <Work />
     </Section>
   );

@@ -141,7 +141,7 @@ export function Work() {
           className={`work-track flex gap-4 overflow-x-auto pb-2 pr-[var(--gutter)] ${dragging ? "is-dragging" : ""}`}
         >
           <AnimatePresence mode="popLayout" initial={false}>
-            {visible.map((p, k) => (
+            {visible.map((p) => (
               <m.li
                 key={p.slug}
                 layout
@@ -151,7 +151,7 @@ export function Work() {
                 transition={layout}
                 className="w-[min(78vw,22rem)] shrink-0 snap-start lg:w-[24rem]"
               >
-                <RevealCard project={p} featured={k === 0 && p.featured} onClickCapture={swallowClickAfterDrag} />
+                <RevealCard project={p} onClickCapture={swallowClickAfterDrag} />
               </m.li>
             ))}
           </AnimatePresence>

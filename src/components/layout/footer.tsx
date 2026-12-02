@@ -19,6 +19,15 @@ export function Footer() {
           >
             {person.email}
           </a>
+          <p className="mt-3 flex items-baseline gap-3">
+            <span className="t-label">Mobile</span>
+            <a
+              href={person.phoneHref}
+              className="t-body text-muted underline decoration-line underline-offset-4 transition-colors hover:text-text hover:decoration-accent"
+            >
+              {person.phone}
+            </a>
+          </p>
         </div>
         <div>
           <p className="t-label mb-5">Index</p>

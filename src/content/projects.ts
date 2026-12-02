@@ -1,13 +1,14 @@
 /**
  * Selected work. Add a project by adding one object to `projects`.
- * - Projects show in one horizontal carousel. `featured: true` puts it first with a badge
+ * - Projects show in one horizontal carousel. `featured: true` puts it first
  *   (first match wins; if a filter hides it, the first visible project leads).
+ * - `status` sets the card badge: "live" or "upcoming".
  * - Give it a case study in src/content/cases.ts, or set `external` to link out.
  * - Images live in /public/work:
  *     cover  ~2000×1000 (2:1)  top of the case page
  *     covers optional; extra images after `cover`, shown whole (any ratio, ~16:10 fits best). With any, the top of the case page becomes a scroller
  *     card   ~1200×1500 (4:5)  carousel card; keep the subject in the top half, text sits over the bottom
- *     thumb  ~960×720  (4:3)   "Next case" link at the bottom of a case page
+ *     thumb  4:3, "Next case" link at the bottom of a case page (uses the card image)
  */
 export type Project = {
   slug: string;
@@ -22,11 +23,11 @@ export type Project = {
   covers?: string[]; // extra first-fold images, shown after `cover` in a scroller
   /** Optional animated first slide: one real screen (an export of the screen alone) in a 3D phone. */
   coverPhone?: { src: string; width: number; height: number; alt: string };
-  /** Wide Figma boards shown whole, framed, right after the first slide (exact exports, never cropped). */
-  coverBoards?: { src: string; width: number; height: number; alt: string }[];
   card: string;
   thumb: string;
   featured: boolean;
+  /** Badge on the card: "live" (shipped and in use) or "upcoming" (not live yet). Omit for none. */
+  status?: "live" | "upcoming";
   external?: string; // link out instead of an internal case page
 };
 
@@ -45,9 +46,10 @@ export const projects: Project[] = [
     sector: "Lending",
     cover: "/work/embedded-insurance-cover.jpg",
     covers: ["/work/embedded-insurance-cover-2.png", "/work/embedded-insurance-cover-3.png"],
-    card: "/work/embedded-insurance-card.jpg",
-    thumb: "/work/embedded-insurance-thumb.jpg",
+    card: "/work/cards/embedded-insurance.webp",
+    thumb: "/work/cards/embedded-insurance.webp",
     featured: true,
+    status: "live",
   },
   {
     slug: "upi-autopay",
@@ -66,18 +68,10 @@ export const projects: Project[] = [
       height: 2400,
       alt: "The UPI AutoPay journey in a phone, from choosing Google Pay to AutoPay being active: select a UPI app, confirm the AutoPay EMI details and consent, approve in Google Pay with the UPI PIN, then see AutoPay set up and move on to getting the loan amount.",
     },
-    coverBoards: [
-      {
-        src: "/work/upi-autopay-flow-board.png",
-        width: 4020,
-        height: 1700,
-        alt: "The UPI AutoPay journey on seven phones: Loan Approval, UPI App Selection with Google Pay chosen, Mandate Review, UPI App Redirection, AutoPay Setup Pending, AutoPay Setup Failure and AutoPay Setup Success, with a marker showing the flow starts from Proceed on the loan approval screen.",
-      },
-    ],
-    covers: ["/work/upi-autopay-cover-2.jpg"],
-    card: "/work/upi-autopay-card.jpg",
-    thumb: "/work/upi-autopay-thumb.jpg",
+    card: "/work/cards/upi-autopay.webp",
+    thumb: "/work/cards/upi-autopay.webp",
     featured: false,
+    status: "live",
   },
   {
     slug: "video-kyc-ios",
@@ -88,11 +82,13 @@ export const projects: Project[] = [
     year: "2026",
     role: "Product Designer, design owner",
     sector: "Identity",
-    cover: "/work/video-kyc-ios-cover.jpg",
-    covers: ["/work/video-kyc-ios-cover-2.jpg", "/work/video-kyc-ios-cover-3.jpg"],
-    card: "/work/video-kyc-ios-card.jpg",
-    thumb: "/work/video-kyc-ios-thumb.jpg",
+    // Cover slides, exported from Figma at 2x and stored as lossless WebP (pixel-identical to the PNG export)
+    cover: "/work/vkyc/01-hero.webp",
+    covers: ["/work/vkyc/02-screens.webp", "/work/vkyc/03-flow.webp"],
+    card: "/work/cards/video-kyc-ios.webp",
+    thumb: "/work/cards/video-kyc-ios.webp",
     featured: false,
+    status: "live",
   },
 ];
 

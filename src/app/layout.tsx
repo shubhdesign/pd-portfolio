@@ -63,7 +63,7 @@ export const viewport: Viewport = { themeColor: "#0A0A0B", colorScheme: "dark" }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${logo.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${display.variable} ${logo.variable} ${sans.variable} ${mono.variable}`}>
       <body className="grain min-h-dvh">
         <script
           type="application/ld+json"

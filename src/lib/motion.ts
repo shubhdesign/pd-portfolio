@@ -46,12 +46,13 @@ export const wipe = (reduced: boolean): Variants =>
         show: { clipPath: "inset(0% 0% 0% 0%)", transition: { duration: 1.2, ease } },
       };
 
-/** Page transitions: enter from the right; exit left with a fade (driven by TransitionLink). */
+/** Page transitions, top to bottom: the old page sinks a little and fades (driven by TransitionLink),
+ *  then the new one, already at the top of the document, settles down into place from above. */
 export const page = (reduced: boolean) => ({
-  initial: reduced ? { opacity: 0 } : { opacity: 0, x: 48 },
-  animate: { opacity: 1, x: 0, transition: reduced ? instant : t("slow") },
-  exit: reduced ? { opacity: 0 } : { opacity: 0, x: -48 },
-  exitTransition: reduced ? instant : t("fast"),
+  initial: reduced ? { opacity: 0 } : { opacity: 0, y: -40 },
+  animate: { opacity: 1, y: 0, transition: reduced ? instant : { duration: 0.9, ease } },
+  exit: reduced ? { opacity: 0 } : { opacity: 0, y: 24 },
+  exitTransition: reduced ? instant : { duration: 0.3, ease: [0.4, 0, 1, 1] as const },
 });
 
 /** Accordion body: height first, content fades in a beat behind it. */
@@ -72,8 +73,8 @@ export const ticker = (reduced: boolean): Variants =>
     ? { enter: { opacity: 0 }, center: { opacity: 1, transition: instant }, exit: { opacity: 0, transition: instant } }
     : {
         enter: { opacity: 0, y: "60%" },
-        center: { opacity: 1, y: "0%", transition: t("slow") },
-        exit: { opacity: 0, y: "-60%", transition: t("base") },
+        center: { opacity: 1, y: "0%", transition: { duration: 0.55, ease } },
+        exit: { opacity: 0, y: "-60%", transition: { duration: 0.4, ease } },
       };
 
 /** Mobile menu sheet + its numbered items. */
