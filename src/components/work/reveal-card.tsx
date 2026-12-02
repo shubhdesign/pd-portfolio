@@ -41,6 +41,12 @@ export function RevealCard({ project, onClickCapture }: { project: Project; onCl
             Live
           </span>
         )}
+        {project.status === "in-development" && (
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-text/15 bg-bg/80 px-2.5 py-1 text-[0.6875rem] text-text backdrop-blur">
+            <span aria-hidden className="inline-block h-1.5 w-1.5 rounded-full bg-[#f5a524]" />
+            In development
+          </span>
+        )}
         {project.status === "upcoming" && (
           <span className="rounded-full border border-text/15 bg-bg/40 px-2.5 py-1 text-[0.6875rem] text-muted backdrop-blur">
             Upcoming

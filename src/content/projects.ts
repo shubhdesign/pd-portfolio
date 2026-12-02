@@ -2,7 +2,7 @@
  * Selected work. Add a project by adding one object to `projects`.
  * - Projects show in one horizontal carousel. `featured: true` puts it first
  *   (first match wins; if a filter hides it, the first visible project leads).
- * - `status` sets the card badge: "live" or "upcoming".
+ * - `status` sets the card badge: "live", "in-development" or "upcoming".
  * - Give it a case study in src/content/cases.ts, or set `external` to link out.
  * - Images live in /public/work:
  *     cover  ~2000×1000 (2:1)  top of the case page
@@ -26,8 +26,8 @@ export type Project = {
   card: string;
   thumb: string;
   featured: boolean;
-  /** Badge on the card: "live" (shipped and in use) or "upcoming" (not live yet). Omit for none. */
-  status?: "live" | "upcoming";
+  /** Badge on the card: "live" (shipped and in use), "in-development" (being built) or "upcoming" (not live yet). Omit for none. */
+  status?: "live" | "in-development" | "upcoming";
   external?: string; // link out instead of an internal case page
 };
 
@@ -89,6 +89,22 @@ export const projects: Project[] = [
     thumb: "/work/cards/video-kyc-ios.webp",
     featured: false,
     status: "live",
+  },
+  {
+    slug: "refer-earn",
+    index: "04",
+    title: "Refer & Earn Revamp",
+    summary: "Showing people what a referral is worth before they share, so they share more than once.",
+    tags: ["Fintech", "iOS"],
+    year: "2026",
+    role: "Product Designer, design owner",
+    sector: "Growth",
+    // The cover is the live prototype in a phone (RneDemo); the card doubles as the "Next case" thumbnail
+    cover: "/work/cards/refer-earn-cover.webp",
+    card: "/work/cards/refer-earn-cover.webp",
+    thumb: "/work/cards/refer-earn-cover.webp",
+    featured: false,
+    status: "in-development",
   },
 ];
 

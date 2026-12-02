@@ -1,0 +1,1228 @@
+/* Scoped copy of the Figma Make "Refer & Earn 2.0 Proto" src/index.css: every rule sits under .rne,
+   keyframes are rne-*, phone-* is rnp-*, viewport units are the 360 x 800 screen. */
+@font-face {
+  font-family: "Noto Sans Devanagari:SemiBold";
+  font-style: normal;
+  font-weight: 600;
+  src: url("https://static.figma.com/font/NotoSansDevanagari-SemiBold_1") format("woff2");
+}
+
+@font-face {
+  font-family: "Roboto:Bold";
+  font-style: normal;
+  font-weight: 700;
+  src: url("https://static.figma.com/font/Roboto_wdth_wght__3") format("woff2");
+}
+
+@font-face {
+  font-family: "Roboto:Medium";
+  font-style: normal;
+  font-weight: 500;
+  src: url("https://static.figma.com/font/Roboto_wdth_wght__3") format("woff2");
+}
+
+@font-face {
+  font-family: "Roboto:Regular";
+  font-style: normal;
+  font-weight: 400;
+  src: url("https://static.figma.com/font/Roboto_wdth_wght__3") format("woff2");
+}
+
+@font-face {
+  font-family: "Roboto:SemiBold";
+  font-style: normal;
+  font-weight: 600;
+  src: url("https://static.figma.com/font/Roboto_wdth_wght__3") format("woff2");
+}
+
+.rne, .rne * {
+  box-sizing: border-box;
+}
+
+.rne .mobile-app-scrollbar {
+  scrollbar-width: none;
+}
+
+.rne .mobile-app-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.rne .rnp-stage {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #e5e7eb;
+}
+
+.rne .rnp-shell {
+  position: relative;
+  width: 384px;
+  height: 824px;
+  padding: 12px;
+  flex: none;
+  border-radius: 48px;
+  background: linear-gradient(145deg, #1b1b1d 0%, #050506 48%, #171719 100%);
+  box-shadow:
+    0 34px 80px rgba(19, 30, 41, 0.3),
+    0 10px 28px rgba(19, 30, 41, 0.22),
+    inset 0 1px 1px rgba(255, 255, 255, 0.22);
+}
+
+.rne .rnp-shell::before, .rne .rnp-shell::after {
+  position: absolute;
+  z-index: -1;
+  width: 4px;
+  border-radius: 3px 0 0 3px;
+  background: #151517;
+  content: "";
+}
+
+.rne .rnp-shell::before {
+  top: 150px;
+  left: -3px;
+  height: 72px;
+}
+
+.rne .rnp-shell::after {
+  top: 190px;
+  right: -3px;
+  height: 94px;
+  border-radius: 0 3px 3px 0;
+}
+
+.rne .rnp-screen {
+  position: relative;
+  width: 360px;
+  height: 800px;
+  overflow: hidden;
+  border-radius: 36px;
+  background: white;
+  transform: translateZ(0);
+}
+
+.rne .rnp-status-bar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 100;
+  display: flex;
+  height: 28px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  color: #131e29;
+  background: rgba(255, 255, 255, 0.96);
+  font-family: "Roboto:SemiBold", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  backdrop-filter: blur(8px);
+}
+
+.rne .rnp-status-time {
+  min-width: 38px;
+  letter-spacing: 0.1px;
+}
+
+.rne .rnp-camera-hole {
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  border: 1px solid #2c2c2f;
+  border-radius: 50%;
+  background: #050506;
+  box-shadow: inset 0 0 0 2px #111b27;
+  transform: translateX(-50%);
+}
+
+.rne .rnp-status-icons {
+  display: flex;
+  min-width: 58px;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.rne .rnp-signal {
+  display: flex;
+  height: 10px;
+  align-items: flex-end;
+  gap: 1px;
+}
+
+.rne .rnp-signal i {
+  display: block;
+  width: 2px;
+  border-radius: 1px;
+  background: #131e29;
+}
+
+.rne .rnp-signal i:nth-child(1) {
+  height: 3px;
+}
+
+.rne .rnp-signal i:nth-child(2) {
+  height: 5px;
+}
+
+.rne .rnp-signal i:nth-child(3) {
+  height: 7px;
+}
+
+.rne .rnp-signal i:nth-child(4) {
+  height: 9px;
+}
+
+.rne .rnp-network {
+  font-size: 8px;
+  letter-spacing: -0.2px;
+}
+
+.rne .rnp-battery {
+  position: relative;
+  display: flex;
+  width: 17px;
+  height: 9px;
+  align-items: center;
+  padding: 1px;
+  border: 1px solid #131e29;
+  border-radius: 2px;
+}
+
+.rne .rnp-battery::after {
+  position: absolute;
+  top: 2px;
+  right: -3px;
+  width: 2px;
+  height: 3px;
+  border-radius: 0 1px 1px 0;
+  background: #131e29;
+  content: "";
+}
+
+.rne .rnp-battery span {
+  width: 80%;
+  height: 100%;
+  border-radius: 1px;
+  background: #131e29;
+}
+
+.rne .app-viewport {
+  position: absolute;
+  inset: 28px 0 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.rne .whatsapp-share-screen {
+  padding-top: 28px;
+}
+
+.rne .whatsapp-chat-bg {
+  background-color: #efeae2;
+  background-image:
+    radial-gradient(circle at 18px 16px, rgba(84, 101, 111, 0.06) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 46px 42px, rgba(84, 101, 111, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.rne button, .rne input {
+  font: inherit;
+}
+
+@keyframes rne-orange-cloud-drift {
+  0% {
+    transform: translate3d(-43.2px, -24px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(43.2px, 32px, 0) scale(1.07);
+  }
+  100% {
+    transform: translate3d(-18px, 8px, 0) scale(0.97);
+  }
+}
+
+@keyframes rne-white-cloud-drift {
+  0% {
+    transform: translate3d(36px, -16px, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(-39.6px, 32px, 0) scale(0.97);
+  }
+  100% {
+    transform: translate3d(21.6px, 8px, 0) scale(1.06);
+  }
+}
+
+@keyframes rne-yellow-cloud-drift {
+  0% {
+    transform: translate3d(39.6px, 24px, 0) scale(0.97);
+  }
+  50% {
+    transform: translate3d(-43.2px, -32px, 0) scale(1.07);
+  }
+  100% {
+    transform: translate3d(18px, 16px, 0) scale(1);
+  }
+}
+
+.rne .animated-gradient-bg {
+  position: relative;
+  background-color: #fff8f2;
+  overflow-x: clip;
+}
+
+.rne .playful-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(145deg, #fffdfb 0%, #fff7f0 52%, #fffaf6 100%);
+}
+
+.rne .playful-background::before, .rne .playful-background::after {
+  position: absolute;
+  border-radius: 50%;
+  content: "";
+  will-change: transform;
+}
+
+.rne .playful-background::before {
+  top: 192px;
+  left: -72px;
+  width: 504px;
+  height: 608px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 190, 145, 0.5) 0%,
+    rgba(255, 214, 180, 0.4) 25%,
+    rgba(255, 234, 216, 0.22) 48%,
+    transparent 72%
+  );
+  filter: blur(22px);
+  animation: rne-orange-cloud-drift 10s ease-in-out infinite alternate;
+}
+
+.rne .playful-background::after {
+  top: -224px;
+  left: -72px;
+  width: 504px;
+  height: 576px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(255, 255, 255, 0.82) 30%,
+    rgba(255, 255, 255, 0.34) 54%,
+    transparent 74%
+  );
+  filter: blur(20px);
+  animation: rne-white-cloud-drift 12s ease-in-out infinite alternate;
+}
+
+.rne .yellow-cloud {
+  position: absolute;
+  right: auto;
+  bottom: -240px;
+  left: -72px;
+  width: 504px;
+  height: 608px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 215, 77, 0.62) 0%,
+    rgba(255, 230, 132, 0.48) 27%,
+    rgba(255, 244, 194, 0.25) 50%,
+    transparent 72%
+  );
+  filter: blur(22px);
+  will-change: transform;
+  animation: rne-yellow-cloud-drift 11s ease-in-out infinite alternate;
+}
+
+@keyframes rne-artwork-shimmer {
+  0%,
+  22% {
+    background-position: 160% 0;
+  }
+  68%,
+  100% {
+    background-position: -80% 0;
+  }
+}
+
+@keyframes rne-dashboard-money-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(1deg);
+  }
+}
+
+@keyframes rne-loaded-content-enter {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+.rne .loaded-content-enter {
+  animation: rne-loaded-content-enter 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes rne-total-earnings-confetti-burst {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) rotate(0) scale(0.2);
+  }
+  12% {
+    opacity: 1;
+  }
+  68% {
+    opacity: 1;
+    transform: translate3d(
+        calc(-50% + var(--confetti-x)),
+        calc(-50% + var(--confetti-y)),
+        0
+      )
+      rotate(var(--confetti-rotation)) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(
+        calc(-50% + var(--confetti-x)),
+        calc(-50% + var(--confetti-y) + 150px),
+        0
+      )
+      rotate(calc(var(--confetti-rotation) + 180deg)) scale(0.82);
+  }
+}
+
+.rne .total-earnings-confetti {
+  position: absolute;
+  top: 47%;
+  left: 50%;
+  border-radius: 2px;
+  animation: rne-total-earnings-confetti-burst 1.5s
+    cubic-bezier(0.16, 0.72, 0.28, 1) both;
+  box-shadow: 0 1px 2px rgba(19, 30, 41, 0.12);
+}
+
+.rne .dashboard-money-icon {
+  animation: rne-dashboard-money-float 3.4s ease-in-out infinite;
+}
+
+@keyframes rne-referral-sheet-rise {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rne-referral-sheet-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.rne .existing-dashboard-enter {
+  animation: rne-existing-dashboard-slide-in 0.48s
+    cubic-bezier(0.2, 0.76, 0.28, 1) both;
+}
+
+@keyframes rne-existing-dashboard-slide-in {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes rne-earnings-welcome-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.82);
+  }
+  58% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.08);
+  }
+  78% {
+    transform: translateY(1px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes rne-earnings-welcome-card {
+  0% {
+    opacity: 0;
+    filter: blur(4px);
+    box-shadow: 0 0 0 rgba(250, 130, 59, 0);
+    transform: translateY(22px) scale(0.96);
+  }
+  62% {
+    opacity: 1;
+    filter: blur(0);
+    box-shadow: 0 16px 36px rgba(250, 130, 59, 0.16);
+    transform: translateY(-3px) scale(1.012);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    box-shadow: 0 8px 24px rgba(250, 130, 59, 0.08);
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes rne-earnings-welcome-coins {
+  0% {
+    opacity: 0;
+    filter: drop-shadow(0 0 0 rgba(255, 185, 44, 0));
+    transform: translateY(18px) rotate(-12deg) scale(0.62);
+  }
+  56% {
+    opacity: 1;
+    filter: drop-shadow(0 8px 8px rgba(255, 185, 44, 0.3));
+    transform: translateY(-7px) rotate(5deg) scale(1.14);
+  }
+  76% {
+    transform: translateY(2px) rotate(-2deg) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    filter: drop-shadow(0 3px 4px rgba(255, 185, 44, 0.18));
+    transform: translateY(0) rotate(0) scale(1);
+  }
+}
+
+@keyframes rne-earnings-welcome-fade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rne-earnings-welcome-header {
+  from {
+    opacity: 0.35;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rne-earnings-welcome-shine {
+  0% {
+    opacity: 0;
+    transform: translateX(-180%) skewX(-20deg);
+  }
+  24% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(440%) skewX(-20deg);
+  }
+}
+
+@keyframes rne-earnings-welcome-coin-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-3px) rotate(1.5deg);
+  }
+}
+
+@keyframes rne-earnings-welcome-star {
+  0% {
+    opacity: 0;
+    transform: rotate(-35deg) scale(0);
+  }
+  65% {
+    opacity: 1;
+    transform: rotate(10deg) scale(1.28);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+}
+
+.rne .earnings-welcome-header {
+  animation: rne-earnings-welcome-header 0.42s ease-out 0.02s both;
+}
+
+.rne .earnings-welcome-card {
+  position: relative;
+  overflow: hidden;
+  animation: rne-earnings-welcome-card 0.68s
+    cubic-bezier(0.16, 1, 0.3, 1) 0.06s both;
+  transform-origin: center top;
+  will-change: filter, opacity, transform;
+}
+
+.rne .earnings-welcome-card::after {
+  position: absolute;
+  top: -25%;
+  bottom: -25%;
+  left: 0;
+  width: 22%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.9),
+    transparent
+  );
+  content: "";
+  pointer-events: none;
+  animation: rne-earnings-welcome-shine 0.9s ease-out 0.28s both;
+}
+
+.rne .earnings-welcome-total {
+  transform-origin: left center;
+  animation: rne-earnings-welcome-pop 0.62s cubic-bezier(0.16, 1, 0.3, 1)
+    0.18s both;
+}
+
+.rne .earnings-welcome-coins {
+  animation: rne-earnings-welcome-coins 0.7s
+    cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+}
+
+.rne .earnings-welcome-coin-art {
+  animation: rne-earnings-welcome-coin-float 2.8s ease-in-out 1.2s infinite;
+}
+
+.rne .earnings-welcome-caption {
+  animation: rne-earnings-welcome-fade 0.46s ease-out 0.34s both;
+}
+
+.rne .earnings-welcome-star {
+  transform-origin: center;
+  animation: rne-earnings-welcome-star 0.5s cubic-bezier(0.16, 1, 0.3, 1)
+    0.42s both;
+}
+
+.rne .earnings-welcome-breakdown {
+  animation: rne-earnings-welcome-fade 0.5s ease-out 0.42s both;
+}
+
+.rne .earnings-welcome-breakdown:nth-child(2) {
+  animation-delay: 0.5s;
+}
+
+.rne .earnings-welcome-referrals {
+  animation: rne-earnings-welcome-fade 0.54s ease-out 0.58s both;
+}
+
+.rne .referral-sheet-enter {
+  animation: rne-referral-sheet-rise 0.32s cubic-bezier(0.2, 0.82, 0.3, 1) both;
+}
+
+.rne .referral-sheet-backdrop {
+  animation: rne-referral-sheet-backdrop-in 0.22s ease-out both;
+}
+
+@keyframes rne-referral-back-arrive {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes rne-referral-artwork-arrive {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes rne-hero-zoom-to-position {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(2.85) rotate(-2deg);
+    filter: blur(9px);
+  }
+  12% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  48% {
+    opacity: 1;
+    transform: translateY(0) scale(2.3) rotate(1deg);
+  }
+  82% {
+    opacity: 1;
+    transform: translateY(
+        calc(-400px + var(--hero-rest-y, 133px) + 3px)
+      )
+      scale(0.96) rotate(-0.3deg);
+  }
+  92% {
+    opacity: 1;
+    transform: translateY(
+        calc(-400px + var(--hero-rest-y, 133px) - 2px)
+      )
+      scale(1.02) rotate(0.1deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(calc(-400px + var(--hero-rest-y, 133px)))
+      scale(1) rotate(0);
+  }
+}
+
+@keyframes rne-referral-copy-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(13px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes rne-existing-entry-arrive {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.96);
+  }
+  68% {
+    opacity: 1;
+    transform: translateY(2px) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes rne-ruler-window-arrive {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 50% 0 50% round 8px);
+    transform: translateY(14px) scaleX(0.92);
+  }
+  55% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0 round 0);
+    transform: translateY(-2px) scaleX(1.01);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0 round 0);
+    transform: translateY(0) scaleX(1);
+  }
+}
+
+@keyframes rne-ruler-track-arrive {
+  0% {
+    opacity: 0;
+    translate: 150px 0;
+  }
+  58% {
+    opacity: 1;
+    translate: -8px 0;
+  }
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes rne-earnings-arrive {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.9);
+  }
+  68% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.025);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes rne-loan-type-arrive {
+  0% {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(24px) scale(0.94);
+  }
+  65% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(-3px) scale(1.012);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes rne-referral-guide-arrive {
+  0% {
+    opacity: 0;
+    transform: translateY(110px) scale(0.97);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-5px) scale(1.005);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes rne-loan-flow-hero-arrive {
+  0% {
+    opacity: 0;
+    filter: blur(7px);
+    transform: translateY(-10px) scale(0.9);
+  }
+  68% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(2px) scale(1.025);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes rne-referral-earnings-star-sparkle {
+  0%,
+  18%,
+  100% {
+    filter: drop-shadow(0 0 0 rgba(250, 130, 59, 0));
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+  5% {
+    filter: drop-shadow(0 0 2px rgba(250, 130, 59, 0.25));
+    opacity: 0.72;
+    transform: rotate(-16deg) scale(0.72);
+  }
+  11% {
+    filter: drop-shadow(0 0 7px rgba(255, 185, 44, 0.68));
+    opacity: 1;
+    transform: rotate(12deg) scale(1.38);
+  }
+  15% {
+    filter: drop-shadow(0 0 3px rgba(250, 130, 59, 0.34));
+    transform: rotate(-3deg) scale(0.96);
+  }
+}
+
+@keyframes rne-referral-earnings-highlight {
+  0%,
+  18%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  10% {
+    transform: translateY(-1px) scale(1.018);
+  }
+}
+
+@keyframes rne-referral-earnings-amount-shimmer {
+  0%,
+  2% {
+    background-position:
+      100% 50%,
+      0 50%;
+  }
+  13% {
+    background-position:
+      0 50%,
+      0 50%;
+  }
+  18%,
+  100% {
+    background-position:
+      0 50%,
+      0 50%;
+  }
+}
+
+.rne .referral-back-enter {
+  animation: rne-referral-back-arrive 0.42s ease-out both;
+}
+
+.rne .referral-artwork-enter {
+  animation: rne-referral-artwork-arrive 0.18s ease-out 1.08s both;
+}
+
+.rne .hero-zoom-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  animation: rne-hero-zoom-to-position 1.25s
+    cubic-bezier(0.2, 0.74, 0.22, 1) both;
+}
+
+.rne .hero-zoom-overlay img {
+  width: min(calc(360px - 40px), 320px);
+  height: auto;
+  filter: drop-shadow(0 16px 28px rgba(87, 49, 17, 0.16));
+}
+
+.rne .referral-amount-enter {
+  animation: rne-loan-type-arrive 0.72s cubic-bezier(0.16, 0.82, 0.3, 1) 1.12s
+    both;
+}
+
+.rne .existing-entry-enter {
+  animation: rne-loan-type-arrive 0.6s cubic-bezier(0.16, 0.82, 0.3, 1) 0.1s
+    both;
+}
+
+.rne .ruler-enter {
+  animation: rne-ruler-window-arrive 0.72s cubic-bezier(0.16, 0.82, 0.3, 1)
+    1.35s both;
+}
+
+.rne .ruler-track-entrance {
+  animation: rne-ruler-track-arrive 0.88s cubic-bezier(0.16, 0.82, 0.3, 1) 1.35s
+    both;
+}
+
+.rne .referral-earnings-enter {
+  animation: rne-loan-type-arrive 0.72s cubic-bezier(0.16, 0.82, 0.3, 1) 1.78s
+    both;
+}
+
+.rne .referral-loan-type-enter {
+  animation: rne-loan-type-arrive 0.58s cubic-bezier(0.16, 0.82, 0.3, 1) 0.58s
+    both;
+}
+
+.rne .referral-guide-enter {
+  animation: rne-loan-type-arrive 0.64s cubic-bezier(0.16, 0.82, 0.3, 1) 0.74s
+    both;
+}
+
+.rne .loan-flow-hero-enter {
+  animation: rne-loan-flow-hero-arrive 0.58s cubic-bezier(0.16, 1, 0.3, 1)
+    0.04s both;
+  transform-origin: center top;
+}
+
+.rne .loan-flow-earnings-enter {
+  animation: rne-earnings-arrive 0.6s cubic-bezier(0.16, 0.82, 0.3, 1) 0.18s
+    both;
+}
+
+.rne .referral-earnings-star {
+  transform-origin: center;
+  animation: rne-referral-earnings-star-sparkle 3s ease-in-out 1.1s infinite;
+  will-change: filter, opacity, transform;
+}
+
+.rne .referral-earnings-highlight {
+  transform-origin: center;
+  animation: rne-referral-earnings-highlight 3s ease-in-out 1.1s infinite;
+  will-change: transform;
+}
+
+.rne .referral-earnings-amount {
+  background-image:
+    linear-gradient(
+      105deg,
+      transparent 38%,
+      rgba(255, 255, 255, 0.36) 48%,
+      transparent 58%
+    ),
+    linear-gradient(90deg, #fa823b 0%, #ffb92c 100%);
+  background-size:
+    220% 100%,
+    100% 100%;
+  animation: rne-referral-earnings-amount-shimmer 3s ease-in-out 1.1s infinite;
+  will-change: background-position;
+}
+
+.rne .loan-flow-amount-enter {
+  animation: rne-loan-type-arrive 0.58s cubic-bezier(0.16, 0.82, 0.3, 1) 0.32s
+    both;
+}
+
+.rne .loan-flow-ruler-enter {
+  animation: rne-ruler-window-arrive 0.6s cubic-bezier(0.16, 0.82, 0.3, 1)
+    0.44s both;
+}
+
+.rne .loan-flow-ruler-track-enter {
+  animation: rne-ruler-track-arrive 0.68s cubic-bezier(0.16, 0.82, 0.3, 1)
+    0.44s both;
+}
+
+.rne .loan-flow-description-enter {
+  animation: rne-loan-type-arrive 0.58s cubic-bezier(0.16, 0.82, 0.3, 1) 0.58s
+    both;
+}
+
+.rne .loan-flow-faq-enter {
+  animation: rne-loan-type-arrive 0.58s cubic-bezier(0.16, 0.82, 0.3, 1) 0.9s
+    both;
+}
+
+.rne .loan-flow-cta-enter {
+  animation: rne-earnings-welcome-fade 0.5s ease-out 0.68s both;
+}
+
+.rne .hero-artwork-shimmer {
+  position: relative;
+}
+
+.rne .hero-artwork-shimmer::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 34%,
+    rgba(255, 238, 194, 0.18) 43%,
+    rgba(255, 255, 255, 0.72) 50%,
+    rgba(255, 224, 151, 0.22) 57%,
+    transparent 66%
+  );
+  background-size: 250% 100%;
+  -webkit-mask: url("/work/rne-proto/referral-hero-invite-cash.png") center / contain
+    no-repeat;
+  mask: url("/work/rne-proto/referral-hero-invite-cash.png") center / contain no-repeat;
+  animation: rne-artwork-shimmer 3.2s ease-in-out 1.1s infinite;
+}
+
+@keyframes rne-coin-burst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(0deg) scale(0.3);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(0deg) scale(0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(
+        calc(-50% + var(--particle-x)),
+        calc(-50% + var(--particle-y))
+      )
+      rotate(var(--particle-rotation)) scale(0.95);
+  }
+}
+
+.rne .coin-particle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 3px rgba(117, 70, 8, 0.2));
+  animation: rne-coin-burst 1.3s cubic-bezier(0.18, 0.76, 0.3, 1) forwards;
+}
+
+@keyframes rne-whatsapp-cta-shimmer {
+  0%,
+  48% {
+    opacity: 0;
+    transform: translateX(0) skewX(-18deg);
+  }
+  56% {
+    opacity: 0.55;
+  }
+  82% {
+    opacity: 0.55;
+  }
+  92%,
+  100% {
+    opacity: 0;
+    transform: translateX(350%) skewX(-18deg);
+  }
+}
+
+.rne .whatsapp-cta-shimmer::after {
+  position: absolute;
+  inset: 0 auto 0 -55%;
+  width: 45%;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.36),
+    transparent
+  );
+  animation: rne-whatsapp-cta-shimmer 3.6s cubic-bezier(0.4, 0, 0.2, 1)
+    infinite;
+}
+
+@keyframes rne-ruler-marker-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 8px rgba(255, 149, 87, 0.4);
+    transform: translateX(-50%) scaleX(1);
+  }
+  50% {
+    box-shadow: 0 0 18px 5px rgba(255, 149, 87, 0.46);
+    transform: translateX(-50%) scaleX(1.35);
+  }
+}
+
+@keyframes rne-ruler-marker-settle {
+  0% {
+    box-shadow: 0 0 18px 5px rgba(255, 149, 87, 0.46);
+    transform: translateX(-50%) scaleX(1.35);
+  }
+  55% {
+    transform: translateX(-50%) scaleX(0.82);
+  }
+  100% {
+    box-shadow: 0 0 8px rgba(255, 149, 87, 0.35);
+    transform: translateX(-50%) scaleX(1);
+  }
+}
+
+.rne .ruler-marker-active {
+  animation: rne-ruler-marker-pulse 0.8s ease-in-out infinite;
+}
+
+.rne .ruler-marker-settled {
+  animation: rne-ruler-marker-settle 0.34s ease-out both;
+}
+
+@keyframes rne-reward-success-tick-pop {
+  0% {
+    filter: drop-shadow(0 0 0 rgba(29, 182, 107, 0));
+    opacity: 1;
+    transform: scale(0.7) rotate(-10deg);
+  }
+  14% {
+    filter: drop-shadow(0 5px 10px rgba(29, 182, 107, 0.28));
+    transform: scale(1.2) rotate(4deg);
+  }
+  27% {
+    transform: scale(0.93) rotate(-2deg);
+  }
+  40% {
+    filter: drop-shadow(0 3px 7px rgba(29, 182, 107, 0.22));
+    transform: scale(1.1) rotate(1deg);
+  }
+  54% {
+    transform: scale(0.98) rotate(0);
+  }
+  68% {
+    filter: drop-shadow(0 0 12px rgba(29, 182, 107, 0.36));
+    transform: scale(1.06);
+  }
+  82% {
+    filter: drop-shadow(0 0 3px rgba(29, 182, 107, 0.12));
+    transform: scale(0.99);
+  }
+  100% {
+    filter: drop-shadow(0 0 0 rgba(29, 182, 107, 0));
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.rne .reward-success-tick {
+  transform-origin: center;
+  animation: rne-reward-success-tick-pop 2s cubic-bezier(0.22, 1, 0.36, 1)
+    both;
+  will-change: filter, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+.rne .coin-particle {
+    display: none;
+  }
+.rne .whatsapp-cta-shimmer::after {
+    animation: none;
+  }
+.rne .ruler-marker-active, .rne .ruler-marker-settled {
+    animation: none;
+  }
+.rne .reward-success-tick {
+    animation: none;
+  }
+.rne .hero-artwork-shimmer::after {
+    animation: none;
+  }
+.rne .referral-back-enter, .rne .referral-artwork-enter, .rne .hero-zoom-overlay, .rne .existing-entry-enter, .rne .loan-flow-hero-enter, .rne .loan-flow-earnings-enter, .rne .referral-earnings-highlight, .rne .referral-earnings-amount, .rne .referral-earnings-star, .rne .loan-flow-amount-enter, .rne .loan-flow-ruler-enter, .rne .loan-flow-ruler-track-enter, .rne .loan-flow-description-enter, .rne .loan-flow-faq-enter, .rne .loan-flow-cta-enter, .rne .referral-amount-enter, .rne .ruler-enter, .rne .ruler-track-entrance, .rne .referral-loan-type-enter, .rne .referral-earnings-enter, .rne .referral-guide-enter {
+    animation: none;
+  }
+.rne .dashboard-money-icon {
+    animation: none;
+  }
+.rne .loaded-content-enter {
+    animation: none;
+  }
+.rne .total-earnings-confetti {
+    display: none;
+  }
+.rne .referral-sheet-enter, .rne .referral-sheet-backdrop, .rne .existing-dashboard-enter, .rne .earnings-welcome-header, .rne .earnings-welcome-card, .rne .earnings-welcome-total, .rne .earnings-welcome-coins, .rne .earnings-welcome-coin-art, .rne .earnings-welcome-caption, .rne .earnings-welcome-star, .rne .earnings-welcome-breakdown, .rne .earnings-welcome-referrals {
+    animation: none;
+  }
+.rne .hero-zoom-overlay {
+    display: none;
+  }
+}
+
+/* Portfolio: the prototype fills the cover phone's glass (no shell of its own, the iPhone frame is the portfolio's) */
+.rne .rnp-stage { position: relative; inset: auto; width: 360px; height: 800px; background: transparent; }
+.rne .rnp-shell { width: 360px; height: 800px; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+.rne .rnp-shell::before, .rne .rnp-shell::after { display: none; }
+.rne .rnp-screen { border-radius: 0; }
+.rne .rnp-camera-hole { display: none; }
+/* iPhone frame: the prototype's Android navigation keys under the share buttons are hidden (the space stays) */
+.rne img[src$="referral-softkey-buttons.svg"] { visibility: hidden; }

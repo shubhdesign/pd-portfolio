@@ -17,6 +17,7 @@ export function PanImage({
   active,
   reduced,
   zoom = 1.2,
+  srcSet,
   onDone,
 }: {
   src: string;
@@ -26,6 +27,9 @@ export function PanImage({
   active: boolean;
   reduced: boolean;
   zoom?: number;
+  /** Pre-sized files ("a.webp 4000w, b.webp 9000w"). The pan needs more pixels than the image optimiser
+   *  makes (it stops at 3,840 px wide), so very wide images bring their own sizes and load directly. */
+  srcSet?: string;
   onDone?: () => void;
 }) {
   const box = useRef<HTMLDivElement>(null);
@@ -71,16 +75,32 @@ export function PanImage({
   return (
     <div ref={box} className="absolute inset-0 overflow-hidden">
       <div ref={strip} className="absolute left-0 top-1/2 h-full will-change-transform">
-        <Image
-          src={src}
-          alt={alt}
-          width={width}
-          height={height}
-          sizes="300vw"
-          quality={92}
-          className="block h-full w-auto max-w-none"
-          style={{ transform: `translateY(-50%) scale(${zoom})`, transformOrigin: "0 50%" }}
-        />
+        {srcSet ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={src}
+            srcSet={srcSet}
+            // Shown at ~1.2 x the slide height across the full flow: about 2.4 x the viewport width
+            sizes="240vw"
+            alt={alt}
+            width={width}
+            height={height}
+            decoding="async"
+            className="block w-auto max-w-none"
+            style={{ height: `${zoom * 100}%`, transform: "translateY(-50%)" }}
+          />
+        ) : (
+          <Image
+            src={src}
+            alt={alt}
+            width={width}
+            height={height}
+            sizes="300vw"
+            quality={92}
+            className="block w-auto max-w-none"
+            style={{ height: `${zoom * 100}%`, transform: "translateY(-50%)" }}
+          />
+        )}
       </div>
     </div>
   );

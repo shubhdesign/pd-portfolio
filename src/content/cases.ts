@@ -213,12 +213,12 @@ export const cases: Record<string, CaseStudy> = {
     intro:
       "AutoPay lets a borrower’s monthly EMI go out automatically through a UPI or bank mandate, and for many of our lending partners it has to be in place before the loan amount is released. When we first launched AutoPay, I designed the journey. Once we saw how people actually used it, we went back to work out what to improve, and this redesign is what came out of that.",
     outcomes: [
-      { value: "₹6.6 Cr", label: "More disbursed every month at full rollout, about 4,100 extra loans", updated: true },
-      { value: "94.29%", label: "Of loans disbursed with the new design, up from 93.21%", updated: true },
+      { value: "₹6.6 Cr", label: "More disbursed every month at full rollout, about 4,100 extra loans" },
+      { value: "94.29%", label: "Of loans disbursed with the new design, up from 93.21%" },
       { value: "49s", label: "Median time to a working mandate, down from 64 seconds" },
       { value: "2", label: "Steps before the UPI app opens, down from four" },
     ],
-    outcomesNote: "Android A/B tests. Highlighted: about 109,000 loans, 15 October to 30 November 2026; ₹6.6 Cr is the estimate at November volumes (range ₹4.9 to 8.4 Cr). Time and steps: about 55,000 users in each group, 30 September to 15 November 2026.",
+    outcomesNote: "Android A/B tests. Highlighted: about 1,09,000 loans, 15 October to 30 November 2026; ₹6.6 Cr is the estimate at November volumes (range ₹4.9 to 8.4 Cr). Time and steps: about 55,000 users in each group, 30 September to 15 November 2026.",
     blocks: [
       {
         type: "text",
@@ -323,7 +323,7 @@ export const cases: Record<string, CaseStudy> = {
         label: "Results",
         heading: "What the A/B test showed.",
         body: [
-          "The number that matters most is money reaching borrowers. With loans split evenly between the two designs, ==94.29% of loans were disbursed on the new design against 93.21% on the old one==, a gain of ==1.08 points==. At full rollout that’s ==about 4,100 more loans, roughly ₹6.6 Cr, every month==. It showed up in all five customer segments, and most for first-time applicants, ==up 2.95 points==. No risk check was loosened to get there: AutoPay is still required before disbursal, and loan sizes didn’t change.",
+          "The number that matters most is money reaching borrowers. With loans split evenly between the two designs, 94.29% of loans were disbursed on the new design against 93.21% on the old one, a gain of 1.08 points. At full rollout that’s about 4,100 more loans, roughly ₹6.6 Cr, every month. It showed up in all five customer segments, and most for first-time applicants, up 2.95 points. No risk check was loosened to get there: AutoPay is still required before disbursal, and loan sizes didn’t change.",
           "The earlier read of the test, with around 55,000 people in each group, showed where that came from: the new design turned 70.9% of people into a UPI mandate against 68.5% on the old one.",
         ],
       },
@@ -342,17 +342,18 @@ export const cases: Record<string, CaseStudy> = {
         type: "stats",
         tight: true,
         items: [
-          { value: "98.7%", label: "Of successful mandates were UPI in the new design, up from 96.9%", updated: true },
+          { value: "98.7%", label: "Of successful mandates were UPI in the new design, up from 96.9%" },
+          { value: "2.9%", label: "Dropped off before reaching the UPI app, down from 5.1%" },
           { value: "53.8%", label: "Got through on their first attempt, up from 51.4%" },
           { value: "93.1%", label: "Finished within an hour, up from 91.3%" },
         ],
-        note: "Highlighted figures are from the final A/B read: about 109,000 loans, 15 October to 30 November 2026.",
+        note: "Highlighted figures are from the final A/B read: about 1,09,000 loans, 15 October to 30 November 2026.",
       },
       {
         type: "text",
         tight: true,
         body: [
-          "Two numbers keep this honest. Loans with a successful mandate, by any method, rose by a smaller ==1.4 points, from 91.8% to 93.2%==, because some people who moved to UPI would have finished with a card anyway. And slightly fewer people retried after a failure, 59.2% against 62.1%. We don’t know why yet.",
+          "Two numbers keep this honest. Loans with a successful mandate, by any method, rose by a smaller 1.4 points, from 91.8% to 93.2%, because some people who moved to UPI would have finished with a card anyway. And slightly fewer people retried after a failure, 59.2% against 62.1%. We don’t know why yet.",
         ],
         note: "Test and internal accounts couldn’t be filtered out of the data, and about a third of successful UPI setups don’t record which app was used.",
       },
@@ -480,6 +481,165 @@ export const cases: Record<string, CaseStudy> = {
         body: [
           "Measure the things the design was built to change. The OCR result isn’t logged yet, and neither is the language the agent actually spoke, so there’s no way yet to tell how often PAN or language problems still reach the call. Getting those signals, along with HyperVerge’s failure reasons, would turn this from a well-reasoned design into a proven one.",
           "After that, ship the next version of the language screen, which shows busy languages as unavailable instead of hiding them, so nobody is left wondering where their language went.",
+        ],
+      },
+    ],
+  },
+  "refer-earn": {
+    details: [
+      { k: "Platform", v: "iOS" },
+      { k: "Status", v: "In development · Expected to go live by late December or early January" },
+      { k: "Worked with", v: "Product and Engineering" },
+    ],
+    coverCaption: "The prototype, playing every way in: 5% of a friend’s loan, a flat reward per friend, and the earnings dashboard for people who have referred before.",
+    intro:
+      "Refer & Earn lets a True Balance borrower share a link with friends and earn a reward when a friend’s loan goes out. It’s our cheapest way to find new borrowers, but most people shared once and stopped. Part of the reason was the feature itself: it never said what a referral was actually worth. I redesigned it so people can see their reward before they share. It’s being built now, so this is the thinking and the design, not results yet.",
+    outcomes: [
+      { value: "₹192", label: "Cost to bring in a customer through Refer & Earn, against ₹3,838 on Google Ads" },
+      { value: "94%", label: "Of people who referred someone stopped after one friend" },
+      { value: "1", label: "Refer & Earn experience from every entry point, instead of a different page for each" },
+      { value: "2", label: "Things to track for each friend, Joined and Earned, instead of every loan stage" },
+    ],
+    outcomesNote: "In development · Expected to go live by late December or early January, so these describe the problem and the design, not results. Cost and referrer figures are from Refer & Earn data for April 2026.",
+    blocks: [
+      {
+        type: "text",
+        label: "Context",
+        heading: "Our cheapest way to find borrowers.",
+        body: [
+          "Anyone who has finished KYC can share their own referral link. When a friend joins through it and their loan is disbursed, the person who shared it gets a reward in their True Balance wallet, and they can move it to their bank account.",
+          "It costs far less than advertising. In April 2026 it cost us about ₹192 to bring in a customer through Refer & Earn, against ₹3,838 through Google Ads and ₹5,304 through Facebook. And when people share their link, they mostly share it on WhatsApp.",
+        ],
+      },
+      {
+        type: "bars",
+        tight: true,
+        title: "What it costs to bring in one customer",
+        sub: "April 2026, by channel",
+        rows: [
+          { label: "Refer & Earn", values: [192], display: ["₹192"] },
+          { label: "Google Ads", values: [3838], display: ["₹3,838"] },
+          { label: "Facebook Ads", values: [5304], display: ["₹5,304"] },
+        ],
+      },
+      {
+        type: "text",
+        label: "Problem",
+        heading: "Most people referred one friend, then stopped.",
+        body: [
+          "Nearly everyone who referred someone brought in just one friend and never came back. The channel was being carried by a tiny group, mostly YouTubers and creators who share their link with an audience.",
+        ],
+      },
+      {
+        type: "stats",
+        tight: true,
+        items: [
+          { kicker: "Stopped after one", value: "94%", label: "of people who referred someone brought in just one friend" },
+          { kicker: "Carried the rest", value: "1.4%", label: "of people who referred brought in about a third of all the friends who took a loan" },
+        ],
+        note: "April 2026.",
+      },
+      {
+        type: "text",
+        label: "What wasn’t working",
+        heading: "The old Refer & Earn gave people little reason to share again.",
+        body: [
+          "We told people they would “earn 5% of the loan amount your friends take”, and left the maths to them. Most people couldn’t work out what 5% of a loan came to, so they shared without knowing what a referral was worth. Most referred friends take a Level Up Loan, which averages about ₹1,600, so a referral was often worth around ₹80, and nobody could see that before sharing.",
+          "There were two or three ways into Refer & Earn in the app, and each one opened a page that looked different. It was the same feature with the same 5% reward behind every one of them, but tapping Refer & Earn on the home screen showed one design, and coming in another way showed another.",
+          "Once someone had shared, we showed them every stage of their friend’s journey: joined, KYC done, loan approved, the loan amount and more. That had a side effect we didn’t want. People started following up with their friends themselves, pushing them to finish KYC and take the loan. Nobody should feel pressured into a loan by a friend.",
+        ],
+      },
+      {
+        type: "list",
+        label: "Approach",
+        heading: "Show the reward, keep it the same everywhere, and track less.",
+        items: [
+          {
+            title: "An instant reward calculator",
+            body: "Instead of a percentage, the page now opens on what you could earn, with a slider under it. Move it to any loan amount from ₹1,000 to ₹2 lakh and the 5% reward updates as you go. If your friend takes a loan of ₹1 lakh, you see straight away that you’d earn ₹5,000. Nobody has to do the maths.",
+          },
+          {
+            title: "A reward per friend",
+            body: "We’re also trying a simpler reward: a fixed amount for every friend whose loan goes out, ₹1,000 for a Cash Loan and ₹200 for a Level Up Loan. Here the slider picks the number of friends, from 1 to 100, and multiplies it for you. Refer 5 friends and you see ₹5,000 on Cash Loans, or switch to Level Up and see ₹1,000.",
+          },
+          {
+            title: "One experience from every entry point",
+            body: "Wherever someone taps into Refer & Earn, they now land on the same screen. One design to learn, and one place to keep up to date.",
+          },
+          {
+            title: "Track only Joined and Earned",
+            body: "The friend list now shows just two things. Joined, with the date your friend joined. And Earned, with what you earned and the date their loan went out. KYC and approval stay between the friend and us, so there’s nothing to chase them about.",
+          },
+          {
+            title: "WhatsApp first",
+            body: "When the team spoke to people who refer, WhatsApp was the way they preferred to share their link, mostly with friends, family and people they work with. So the design leads with it: Invite on WhatsApp is the big green button at the bottom of the screen, always in reach, and the message is already written, with what they could earn and their link. Other ways to share sit next to it as a smaller option.",
+          },
+        ],
+      },
+      {
+        type: "text",
+        label: "The calculator",
+        heading: "A slider that’s worth touching.",
+        body: [
+          "When the page opens, the slider moves a little on its own and then settles back, so people can see it moves before they touch it.",
+          "As you drag, the ticks near the marker grow and the reward updates at every step, ₹500 at a time for loan amounts. Let go and a burst of coins comes off the amount you’d earn. Switching between Cash Loan and Level Up Loan counts the reward up or down, so the difference between the two is easy to see.",
+        ],
+      },
+      {
+        type: "text",
+        label: "Every kind of referrer",
+        heading: "The same screen, whether it’s your 1st referral or your 50th.",
+        body: [
+          "People referring for the first time go straight to the calculator.",
+          "People who have referred before also see a My cashback earnings card at the top with their total. It shrinks into a slim bar as they scroll, so it stays in reach without covering the calculator. One tap opens their Joined and Earned lists, and with the per-friend reward, their earnings are split between Cash Loan and Level Up Loan.",
+          "The design also covers loading, earnings that couldn’t load, and friends who joined but haven’t earned anything yet.",
+        ],
+      },
+      {
+        type: "text",
+        label: "Measuring it",
+        heading: "Which reward should everyone get?",
+        body: [
+          "The new design runs two reward models side by side, and the test is about finding out which one works better.",
+          "With the 5% reward, people earn 5% of the loan their friend takes. With the per-friend reward, they earn a fixed amount for every friend whose loan goes out: ₹1,000 for a Cash Loan and ₹200 for a Level Up Loan.",
+          "We’ll compare the two on two things: which one gets more people to refer their friends, and which one leads to more of those friends actually taking a loan. If the per-friend reward does better, it becomes the reward for everyone and the 5% model goes away completely.",
+          "It isn’t live yet, so there are no results to share.",
+        ],
+      },
+      {
+        type: "list",
+        label: "How I used AI",
+        heading: "AI helped me explore faster. The decisions stayed mine.",
+        intro: "I used AI as a working tool at almost every stage, to explore more options and test them sooner. Which direction to take, and what made it into the final design, I judged and decided myself.",
+        items: [
+          {
+            title: "Research and exploration",
+            body: "I used AI to research other referral programmes and see how different products design and explain their referral experiences, which gave me a wider starting point than I’d have had on my own.",
+          },
+          {
+            title: "Slider explorations",
+            body: "I explored and tested several versions of the slider with AI, comparing how each one looked and felt to use, before settling on the ruler that’s in the design now.",
+          },
+          {
+            title: "Interactive prototypes in Figma",
+            body: "With Figma AI I built interactive prototypes and animations, so I could try different interactions on a real screen before finalising the experience. The phone at the top of this page is one of them.",
+          },
+          {
+            title: "Guiding people with animation",
+            body: "People might not realise the sliders can be moved, so I explored welcome animations that show what’s interactive and how to use it, like the slider moving a little on its own when the page opens.",
+          },
+          {
+            title: "UX copy",
+            body: "I used AI to explore and refine different versions of the copy, keeping the messaging short, simple and easy to understand.",
+          },
+          {
+            title: "Icons",
+            body: "I used AI to explore and create icons that fit the visual language of the experience.",
+          },
+          {
+            title: "Explaining the rewards",
+            body: "AI helped me write and improve the explanations that show how the rewards work and how each amount is worked out.",
+          },
         ],
       },
     ],

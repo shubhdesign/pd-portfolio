@@ -15,6 +15,7 @@ import { UpiAutopayDemo } from "@/components/work/upi-autopay-demo";
 import { FlowBoard } from "@/components/work/flow-board";
 import { EiDemo } from "@/components/work/ei-demo";
 import { EiBoard } from "@/components/work/ei-board";
+import { RneDemo } from "@/components/work/rne-demo";
 import { CoverScroller } from "@/components/work/cover-scroller";
 import { CoverFocus } from "@/components/work/cover-focus";
 
@@ -84,17 +85,19 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
 
       <CoverFocus hold={p.slug !== "video-kyc-ios"}>
         <CoverScroller
-          images={p.slug === "upi-autopay" || p.slug === "embedded-insurance" ? [] : [p.cover, ...(p.covers ?? [])]}
+          images={p.slug === "upi-autopay" || p.slug === "embedded-insurance" || p.slug === "refer-earn" ? [] : [p.cover, ...(p.covers ?? [])]}
           title={p.title}
           whole={p.slug === "video-kyc-ios"}
           autoplay={p.slug === "video-kyc-ios"}
-          pan={p.slug === "video-kyc-ios" ? { src: "/work/vkyc/03-flow.webp", width: 12012, height: 3400 } : undefined}
+          pan={p.slug === "video-kyc-ios" ? { src: "/work/vkyc/03-flow.webp", width: 12012, height: 3400, srcSet: "/work/vkyc/03-flow-4000.webp 4000w, /work/vkyc/03-flow-9000.webp 9000w" } : undefined}
           extra={p.slug === "upi-autopay" ? [<FlowBoard key="flow-board" />] : p.slug === "embedded-insurance" ? [<EiBoard key="ei-board" />] : undefined}
           lead={
             p.slug === "upi-autopay" ? (
               <UpiAutopayDemo alt={p.coverPhone?.alt ?? p.title} />
             ) : p.slug === "embedded-insurance" ? (
               <EiDemo alt={p.coverPhone?.alt ?? p.title} />
+            ) : p.slug === "refer-earn" ? (
+              <RneDemo alt="The Refer & Earn prototype in a phone, playing each way in: earning 5% of a friend's loan, a flat reward per friend, and the earnings dashboard for people who have already referred someone." />
             ) : (
               p.coverPhone && <RotatingPhone {...p.coverPhone} fill priority />
             )
@@ -273,7 +276,7 @@ function Block({ block }: { block: CaseBlock }) {
       return (
         <Row>
           <div>
-            <Reveal className={`grid gap-4 ${block.items.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"}`}>
+            <Reveal className={`grid gap-4 ${block.items.length === 2 ? "sm:grid-cols-2" : block.items.length === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3"}`}>
               {block.items.map((it) => (
                 <RevealItem key={it.value + it.label} className={`relative rounded-[4px] border p-6 md:p-7 ${it.updated ? "border-accent/60 bg-accent/[0.06]" : "border-line"}`}>
                   {it.updated && <span className="t-label absolute right-4 top-4 !text-[0.625rem] text-accent">Updated</span>}

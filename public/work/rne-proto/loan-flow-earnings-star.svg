@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Image" clip-path="url(#clip0_0_991)">
+<path id="Star 7" d="M9 0L10.5825 5.63683C10.8249 6.5003 11.4997 7.17508 12.3632 7.4175L18 9L12.3632 10.5825C11.4997 10.8249 10.8249 11.4997 10.5825 12.3632L9 18L7.4175 12.3632C7.17508 11.4997 6.5003 10.8249 5.63683 10.5825L0 9L5.63683 7.4175C6.5003 7.17508 7.17508 6.5003 7.4175 5.63683L9 0Z" fill="url(#paint0_linear_0_991)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_991" x1="0.606742" y1="13.9091" x2="22.4494" y2="13.9091" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FA823B"/>
+<stop offset="1" stop-color="#FFB92C"/>
+</linearGradient>
+<clipPath id="clip0_0_991">
+<rect width="18" height="18" fill="white"/>
+</clipPath>
+</defs>
+</svg>

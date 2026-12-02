@@ -34,7 +34,7 @@ export function CoverScroller({
   /** Move through the slides by itself while the carousel is on screen (loops; pauses on hover) */
   autoplay?: boolean;
   /** A very wide image in `images` to show at full height, panning across it, instead of shrunk to fit */
-  pan?: { src: string; width: number; height: number };
+  pan?: { src: string; width: number; height: number; srcSet?: string };
 }) {
   const track = useRef<HTMLUListElement>(null);
   const root = useRef<HTMLDivElement>(null);
@@ -69,6 +69,10 @@ export function CoverScroller({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [play, hover, active, panIndex, count]);
   if (count < 2) {
+    // A lone custom slide (like a prototype in a phone) gets the same 16:10 frame as a scroller slide
+    if (lead && images.length === 0) {
+      return <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px] bg-surface">{lead}</div>;
+    }
     return <WipeImage src={images[0]} alt={`${title}: key screens`} preload className="aspect-[16/10] md:aspect-[16/8]" sizes="100vw" />;
   }
 
@@ -128,6 +132,7 @@ export function CoverScroller({
                   height={pan.height}
                   active={play && active === n - 1}
                   reduced={reduced}
+                  srcSet={pan.srcSet}
                   onDone={() => show((n) % count)}
                 />
               ) : (

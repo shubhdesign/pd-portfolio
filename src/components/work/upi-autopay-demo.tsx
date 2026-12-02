@@ -188,7 +188,7 @@ export function UpiAutopayDemo({ alt }: { alt: string }) {
       fill
       priority
       zoomed={zoomed}
-      className={still ? "phone-stage--still" : ""}
+      className={`stage-upi ${still ? "phone-stage--still" : ""}`}
       onEnter={intro}
       screen={
         <>

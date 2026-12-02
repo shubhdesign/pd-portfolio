@@ -243,10 +243,10 @@ export function EiDemo({ alt }: { alt: string }) {
       fill
       priority
       zoomed={zoomed}
-      className={still ? "phone-stage--still" : ""}
+      className={`stage-ei ${still ? "phone-stage--still" : ""}`}
       onEnter={intro}
       screen={
-        <div ref={host} className={`ei-host ${roboto.variable}`} data-fade={fade} aria-hidden>
+        <div ref={host} className={`ei-host ${roboto.variable}`} data-fade={fade} aria-hidden inert>
           <div className="ei-scale" style={{ transform: `scale(${k})`, width: W, height: H }}>
             <EiProto key={run} />
           </div>
