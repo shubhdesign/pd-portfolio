@@ -3299,6 +3299,32 @@ function ReferralEarningsPage({
   );
 }
 
+/* Portfolio: the prototype's "Select a flow" menu, restyled as five clean entry cards in the Refer & Earn
+   visual language (warm cream, orange, the prototype's own 3D coins). Same five entry points and handlers;
+   the "Loading states" entry is left out of the portfolio demo. Everything after a tap is unchanged. */
+const ENTRY_FONT = { fontFamily: "'Roboto:SemiBold'", fontVariationSettings: '"wdth" 100', fontWeight: 600 } as const;
+
+function EntryCard({ index, title, art, onClick }: { index: number; title: string; art: React.ReactNode; onClick: () => void }) {
+  return (
+    <button
+      className="flex w-full items-center gap-3.5 rounded-[20px] border border-[#f6e3d6] bg-white/95 p-2.5 pr-3 text-left shadow-[0_8px_22px_rgba(214,110,40,0.08)] transition-transform active:scale-[0.985]"
+      onClick={onClick}
+      style={{ animation: `rne-loan-type-arrive 0.56s cubic-bezier(0.16, 0.82, 0.3, 1) ${0.08 + index * 0.07}s both` }}
+      type="button"
+    >
+      <span className="relative flex size-[52px] shrink-0 items-center justify-center overflow-hidden rounded-[15px] bg-gradient-to-br from-[#fff5ec] to-[#ffe4cf]">
+        {art}
+      </span>
+      <span className="min-w-0 flex-1 text-[15px] leading-5 text-[#131e29]" style={ENTRY_FONT}>
+        {title}
+      </span>
+      <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#fa823b] to-[#ffa14f] shadow-[0_4px_10px_rgba(250,130,59,0.32)]">
+        <img alt="" className="size-4" src={assets.entryArrow} />
+      </span>
+    </button>
+  );
+}
+
 function ReferralLandingPage({
   onContinue,
   onExistingUser,
@@ -3314,69 +3340,39 @@ function ReferralLandingPage({
   onNumberOfFriends: () => void;
   onTotalAmountPopup: () => void;
 }) {
+  const coin = (src: string, cls: string) => (
+    <img alt="" className={`absolute object-contain drop-shadow-[0_3px_4px_rgba(160,84,20,0.22)] ${cls}`} src={src} />
+  );
   return (
-    <div className="flex min-h-full w-full items-center justify-center bg-white px-5">
-      <div className="flex w-full max-w-[600px] flex-col gap-3">
-        <button
-          className="flex h-12 w-full items-center justify-center rounded-md border border-[#d0d5da] bg-white px-5 text-center text-[16px] leading-5 text-[#414a52] transition-all hover:bg-[#f7f8f8] active:scale-[0.99] active:bg-[#eef0f1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7e868d]"
-          onClick={onContinue}
-          style={{
-            fontFamily: "'Roboto:SemiBold'",
-            fontVariationSettings: '"wdth" 100',
-            fontWeight: 600,
-          }}
-          type="button"
-        >
-          Earn 5% on Loan amount
-        </button>
-        <button
-          className="flex h-12 w-full items-center justify-center rounded-md border border-[#d0d5da] bg-white px-5 text-center text-[16px] leading-5 text-[#414a52] transition-all hover:bg-[#f7f8f8] active:scale-[0.99] active:bg-[#eef0f1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7e868d]"
+    <div className="relative flex min-h-full w-full flex-col justify-center overflow-hidden bg-[#fffaf6] px-5">
+      <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 size-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,190,140,0.34),rgba(255,214,170,0.12)_45%,transparent_70%)]" />
+      <div className="relative flex flex-col gap-3">
+        <EntryCard art={coin(assets.referralPageCashbackLeft, "size-[40px] rotate-[-8deg]")} index={0} onClick={onContinue} title="5% of the loan" />
+        <EntryCard
+          art={
+            <>
+              {coin(assets.referralPageCashbackRight, "left-1 top-1.5 size-[30px] rotate-[-10deg]")}
+              {coin(assets.referralPageCashbackLeft, "bottom-1.5 right-1 size-[30px] rotate-[8deg]")}
+            </>
+          }
+          index={1}
           onClick={onNumberOfFriends}
-          style={{
-            fontFamily: "'Roboto:SemiBold'",
-            fontVariationSettings: '"wdth" 100',
-            fontWeight: 600,
-          }}
-          type="button"
-        >
-          Refer number of friends
-        </button>
-        <button
-          className="flex h-12 w-full items-center justify-center rounded-md border border-[#d0d5da] bg-white px-5 text-center text-[16px] leading-5 text-[#414a52] transition-all hover:bg-[#f7f8f8] active:scale-[0.99] active:bg-[#eef0f1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7e868d]"
-          onClick={onExistingUser}
-          style={{
-            fontFamily: "'Roboto:SemiBold'",
-            fontVariationSettings: '"wdth" 100',
-            fontWeight: 600,
-          }}
-          type="button"
-        >
-          Existing user once reffered
-        </button>
-        <button
-          className="flex h-12 w-full items-center justify-center rounded-md border border-[#d0d5da] bg-white px-5 text-center text-[16px] leading-5 text-[#414a52] transition-all hover:bg-[#f7f8f8] active:scale-[0.99] active:bg-[#eef0f1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7e868d]"
-          onClick={onExistingUserNumberOfFriends}
-          style={{
-            fontFamily: "'Roboto:SemiBold'",
-            fontVariationSettings: '"wdth" 100',
-            fontWeight: 600,
-          }}
-          type="button"
-        >
-          Existing Users – Number of Friends
-        </button>
-        <button
-          className="flex h-12 w-full items-center justify-center rounded-md border border-[#d0d5da] bg-white px-5 text-center text-[16px] leading-5 text-[#414a52] transition-all hover:bg-[#f7f8f8] active:scale-[0.99] active:bg-[#eef0f1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7e868d]"
+          title="₹1,000 per friend"
+        />
+        <EntryCard art={coin(assets.dashboardCoins, "size-[44px]")} index={2} onClick={onExistingUser} title="My earnings" />
+        <EntryCard art={coin(assets.dashboardCoins, "size-[44px] scale-x-[-1]")} index={3} onClick={onExistingUserNumberOfFriends} title="Earnings by loan type" />
+        <EntryCard
+          art={
+            <>
+              {coin(assets.coinConfettiAngled, "left-1.5 top-1.5 size-[18px] rotate-[-18deg]")}
+              {coin(assets.coinConfettiFront, "size-[26px]")}
+              {coin(assets.coinConfettiAngled, "bottom-1.5 right-1.5 size-[17px] rotate-[24deg]")}
+            </>
+          }
+          index={4}
           onClick={onTotalAmountPopup}
-          style={{
-            fontFamily: "'Roboto:SemiBold'",
-            fontVariationSettings: '"wdth" 100',
-            fontWeight: 600,
-          }}
-          type="button"
-        >
-          Total amount Popup
-        </button>
+          title="Total earnings popup"
+        />
       </div>
     </div>
   );
@@ -3904,8 +3900,8 @@ function HomePage({
               >
                 Refer &amp; Earn!
               </span>
-              <span className="text-[12px] leading-4 text-[#414a52]">
-                Up to {numberOfFriendsReferral ? "₹1,00,000" : "₹6,000"}
+              <span className="max-w-[108px] text-[12px] leading-4 text-[#414a52]">
+                {numberOfFriendsReferral ? "Earn up to ₹1,000 per friend" : "Earn 5% cashback per friend"}
               </span>
             </span>
             <img

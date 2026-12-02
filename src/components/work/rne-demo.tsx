@@ -214,7 +214,7 @@ export function RneDemo({ alt }: { alt: string }) {
       await sleep(first ? 900 : 700);
 
       // 1. Earn 5% on loan amount
-      await tap("button", "Earn 5% on Loan amount");
+      await tap("button", "5% of the loan");
       if (first) {
         setZoomed(true);
         timers.current.push(window.setTimeout(() => setStill(true), 1400));
@@ -263,7 +263,7 @@ export function RneDemo({ alt }: { alt: string }) {
       await sleep(1100);
 
       // 2. Refer number of friends
-      await open("Refer number of friends");
+      await open("₹1,000 per friend");
       await sleep(4400);
       await drag(friends(9), 1000);
       leave();
@@ -283,7 +283,7 @@ export function RneDemo({ alt }: { alt: string }) {
       await sleep(1100);
 
       // 3. Existing user, once referred
-      await open("Existing user once reffered");
+      await open("My earnings");
       await sleep(4400);
       await drag(rupees(19_000), 1000);
       leave();
@@ -316,7 +316,7 @@ export function RneDemo({ alt }: { alt: string }) {
       await sleep(1100);
 
       // 4. Existing users, number of friends
-      await open("Existing Users – Number of Friends");
+      await open("Earnings by loan type");
       await sleep(4400);
       await tap('[aria-label="Choose loan type"] button', "Level Up");
       await sleep(1500);
@@ -340,7 +340,7 @@ export function RneDemo({ alt }: { alt: string }) {
       await sleep(1100);
 
       // 5. Total amount popup
-      await open("Total amount Popup");
+      await open("Total earnings popup");
       await sleep(3600);
       await tap("button", "Okay, thanks");
       await sleep(1200);
